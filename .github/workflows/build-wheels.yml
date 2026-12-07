@@ -1,0 +1,51 @@
+name: Build Wheels
+
+on:
+  workflow_dispatch: # on demand
+  pull_request:
+    branches: [main] # on all pull requests to main
+  push:
+    tags: ["*"] # on tagged commits
+
+jobs:
+  build_wheels:
+    name: Build wheels on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest, macos-15-intel]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v6 # checkout the source
+        with:
+          persist-credentials: false
+
+      - name: Build wheels
+        uses: pypa/cibuildwheel@v4.3.5 # build the cython wheel
+        env:
+          # numpy ~= 1.26 only supports CPython 3.11 and 3.12
+          CIBW_BUILD: "cp311-* cp312-*"
+          CIBW_SKIP: "*-musllinux_* *-win32 *-manylinux_i686"
+          # import a compiled module from the installed wheel
+          CIBW_TEST_COMMAND: python -c "import pyretechnics.surface_fire"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cibw-wheels-${{ matrix.os }}
+          path: ./wheelhouse/*.whl
+
+  build_sdist:
+    name: Source distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build sdist
+        run: pipx run build --sdist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cibw-sdist
+          path: dist/*.tar.gz
