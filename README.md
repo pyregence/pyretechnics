@@ -8,7 +8,7 @@ Installation instructions: [INSTALL.md](INSTALL.md)
 
 ## Overview
 
-The Pyretechnics library provides modules that implement the fundamental equations used in most operational wildland fire behavior models like GridFire, ELMFIRE, FlamMap, FARSITE, FSIM, and BehavePlus. These fall into the following categories:
+The Pyretechnics library provides modules that implement the fundamental equations used in many operational wildland fire behavior models like GridFire, ELMFIRE, FlamMap, FARSITE, FSIM, and BehavePlus. These fall into the following categories:
 
 - pyretechnics.fuel_models: Fuel Model and Moisture Definitions
 - pyretechnics.surface_fire: Surface Fire Equations
@@ -16,6 +16,7 @@ The Pyretechnics library provides modules that implement the fundamental equatio
 - pyretechnics.spot_fire: Spot Fire Equations
 - pyretechnics.burn_cells: Burning Cells on a Grid
 - pyretechnics.eulerian_level_set: Fire Spread Algorithm (ELMFIRE)
+- pyretechnics.suppression: Fire Suppression Techniques
 
 In addition, it provides a module for unifying 0D (constant), 1D (temporal), 2D (spatial), and 3D (spatiotemporal) input datasets (of potentially different resolutions) for fuels, topography, wind, and moisture called `pyretechnics.space_time_cube`.
 
@@ -38,12 +39,74 @@ The `For Users` sections are notebook programming examples of *how to use* the p
 
 ## Design Principles
 
-### Free and Open Source Software
+### Source Availability
 
 To promote open review and encourage collaborative development of the
 various algorithms implemented in Pyretechnics, this library is
-released under a free and open source license. See the
+released under a source available license. See the
 [License](#license) section in this document for more information.
+
+### Literate Programming
+
+Pyretechnics has been coded as a [literate
+program](https://en.wikipedia.org/wiki/Literate_programming) using
+Emacs' [org-mode](http://orgmode.org/worg/org-contrib/babel/). This
+means that its source code is embedded within a larger document, which
+explains the rationale behind the code using text, equations,
+citations, tables, and figures. The reason for this approach is to
+make the science and engineering decisions within Pyretechnics fully
+transparent to our users, whether or not they feel confident reading
+source code directly. We believe that this better promotes the goals
+of open science than providing source code alone.
+
+What this means practically is that the [org](org) directory in this
+software repository contains a single literate program document called
+[org/pyretechnics.org](org/pyretechnics.org), which is used to
+automatically generate all of the other source code and documentation
+files within this repository.
+
+1.  Regenerating HTML Documentation
+
+    The latest HTML documentation can always be found in
+    [docs/index.html](docs/index.html).
+
+    After editing [org/pyretechnics.org](org/pyretechnics.org), you can
+    regenerate the HTML documentation by running this command:
+
+    ```sh
+    ./make.sh weave
+    ```
+
+2.  Regenerating the Source Code Tree
+
+    After editing [org/pyretechnics.org](org/pyretechnics.org), you can
+    regenerate all the source code files in this repository by running
+    this command:
+
+    ```sh
+    ./make.sh tangle
+    ```
+
+3.  Bringing Source Code File Edits Back into the Literate Program
+
+    If you edit a source code file directly, its changes can be
+    automatically incorporated back into the literate program by
+    running this command:
+
+    ```sh
+    ./make.sh detangle
+    ```
+
+4.  Running All the Source Code Blocks in the Literate Program
+
+    If your changes would impact the results of the example code
+    blocks in the literate program, then you can run them again to
+    update their results in
+    [org/pyretechnics.org](org/pyretechnics.org) with this command:
+
+    ```sh
+    ./make.sh org-eval
+    ```
 
 ### Reproducible Research
 
@@ -227,68 +290,6 @@ https://guix.gnu.org/manual/en/html_node/Running-Guix-in-a-VM.html
     import pyretechnics
     ```
 
-### Literate Programming
-
-Pyretechnics has been coded as a [literate
-program](https://en.wikipedia.org/wiki/Literate_programming) using
-Emacs' [org-mode](http://orgmode.org/worg/org-contrib/babel/). This
-means that its source code is embedded within a larger document, which
-explains the rationale behind the code using text, equations,
-citations, tables, and figures. The reason for this approach is to
-make the science and engineering decisions within Pyretechnics fully
-transparent to our users, whether or not they feel confident reading
-source code directly. We believe that this better promotes the goals
-of open science than open source software alone.
-
-What this means practically is that the [org](org) directory in this
-software repository contains a single literate program document called
-[org/pyretechnics.org](org/pyretechnics.org), which is used to
-automatically generate all of the other source code and documentation
-files within this repository.
-
-1.  Regenerating HTML Documentation
-
-    The latest HTML documentation can always be found in
-    [docs/index.html](docs/index.html).
-
-    After editing [org/pyretechnics.org](org/pyretechnics.org), you can
-    regenerate the HTML documentation by running this command:
-
-    ```sh
-    ./make.sh weave
-    ```
-
-2.  Regenerating the Source Code Tree
-
-    After editing [org/pyretechnics.org](org/pyretechnics.org), you can
-    regenerate all the source code files in this repository by running
-    this command:
-
-    ```sh
-    ./make.sh tangle
-    ```
-
-3.  Bringing Source Code File Edits Back into the Literate Program
-
-    If you edit a source code file directly, its changes can be
-    automatically incorporated back into the literate program by
-    running this command:
-
-    ```sh
-    ./make.sh detangle
-    ```
-
-4.  Running All the Source Code Blocks in the Literate Program
-
-    If your changes would impact the results of the example code
-    blocks in the literate program, then you can run them again to
-    update their results in
-    [org/pyretechnics.org](org/pyretechnics.org) with this command:
-
-    ```sh
-    ./make.sh org-eval
-    ```
-
 ## Contact
 
 ### Authors
@@ -317,16 +318,14 @@ Copyright © 2023-2026 Spatial Informatics Group, LLC.
 Pyretechnics is made available by Spatial Informatics Group, LLC
 ("SIG") under two alternative licensing arrangements:
 
-### A. Pyretechnics Community License
+### A. Eclipse Public License 2.0 + Commons Clause
 
-Available without a license fee for qualifying noncommercial,
-research, educational, governmental, nonprofit, evaluation, and other
-uses expressly authorized in [LICENSE.md](LICENSE.md).
+Available under this source available, copyleft license combination
+for noncommercial uses (e.g., research, educational, governmental,
+nonprofit, evaluation, and personal use) as described in
+[LICENSE.md](LICENSE.md).
 
 ### B. Pyretechnics Commercial License
 
-Required for any Commercial Use of Pyretechnics, as defined in
-[LICENSE.md](LICENSE.md).
-
-Use of Pyretechnics outside the scope of the Community License
-requires a written Commercial License Agreement with SIG.
+Required for any commercial use of Pyretechnics, as defined in
+[COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
