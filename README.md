@@ -4,7 +4,7 @@ A Python library for simulating fire behavior in a variety of ways.
 
 Latest API Documentation: https://pyregence.github.io/pyretechnics/
 
-Installation instructions: [INSTALL.md](INSTALL.md)
+**Quickstart:** run `pip install pyretechnics` in a Python 3.11 or 3.12 environment. See [INSTALL.md](INSTALL.md) for full instructions and troubleshooting.
 
 ## Overview
 
