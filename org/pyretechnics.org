@@ -9717,6 +9717,10 @@ class SpreadState:
         # Extract coords
         y: pyidx = ignited_cell[0]
         x: pyidx = ignited_cell[1]
+        rows: pyidx = self.cube_shape[1]
+        cols: pyidx = self.cube_shape[2]
+        if not spot.is_in_bounds(y, x, rows, cols):
+            raise ValueError(f"The cell ({y},{x}) is outside the {rows}-by-{cols} spread grid.")
         # Verify that we aren't igniting already burned cells
         if (self.phi[2+y,2+x] < 0.0):
             raise ValueError(f"The cell ({y},{x}) is already ignited.")
@@ -9737,6 +9741,11 @@ class SpreadState:
         cols : pyidx = ignition_matrix.shape[1]
         min_y: pyidx = lower_left_corner[0]
         min_x: pyidx = lower_left_corner[1]
+        grid_rows: pyidx = self.cube_shape[1]
+        grid_cols: pyidx = self.cube_shape[2]
+        if min_y < 0 or min_x < 0 or rows > grid_rows - min_y or cols > grid_cols - min_x:
+            raise ValueError(f"The {rows}-by-{cols} ignition matrix at ({min_y},{min_x}) extends "
+                             f"outside the {grid_rows}-by-{grid_cols} spread grid.")
         max_y: pyidx = min_y + rows
         max_x: pyidx = min_x + cols
         y    : pyidx
@@ -17859,6 +17868,62 @@ def rotate_on_sloped_plane(vector: vec_xyz, theta: cy.float, slope: cy.float, as
         vector_i[1] + vector_k[1],
         vector_i[2] + vector_k[2],
     )
+#+end_src
+
+** SpreadState Ignition Tests (pyretechnics_test.test_eulerian_level_set)
+   :PROPERTIES:
+   :CUSTOM_ID: spreadstate-ignition-tests
+   :header-args:python+: :session *pyretechnics_test.test_eulerian_level_set*
+   :header-args:python+: :tangle ../test/pyretechnics_test/test_eulerian_level_set.py
+   :header-args:python+: :exports code
+   :END:
+
+#+NAME: test-spread-state-ignition
+#+begin_src python
+import numpy as np
+import pytest
+from pyretechnics.eulerian_level_set import SpreadState
+
+
+@pytest.mark.parametrize("cell", [(-1, 1), (1, -1), (3, 1), (1, 4)])
+def test_ignite_cell_rejects_out_of_bounds_coordinate(cell):
+    state = SpreadState((1, 3, 4))
+
+    with pytest.raises(ValueError, match="outside"):
+        state.ignite_cell(cell)
+
+    matrices = state.get_full_matrices()
+    assert np.all(matrices["phi"] == 1.0)
+    assert np.isnan(matrices["time_of_arrival"]).all()
+
+
+@pytest.mark.parametrize("origin", [(-1, 0), (0, -1), (2, 0), (0, 3)])
+def test_ignite_cells_rejects_out_of_bounds_region_without_igniting_cells(origin):
+    state = SpreadState((1, 3, 4))
+    ignition = np.full((2, 2), -1.0, dtype=np.float32)
+
+    with pytest.raises(ValueError, match="outside"):
+        state.ignite_cells(origin, ignition)
+
+    matrices = state.get_full_matrices()
+    assert np.all(matrices["phi"] == 1.0)
+    assert np.isnan(matrices["time_of_arrival"]).all()
+
+
+def test_ignition_accepts_cells_at_grid_edges():
+    state = SpreadState((1, 3, 4)).set_start_time(0.0)
+    ignition = np.full((2, 2), -1.0, dtype=np.float32)
+
+    assert state.ignite_cell((0, 0)) is state
+    assert state.ignite_cells((1, 2), ignition) is state
+
+    matrices = state.get_full_matrices()
+    expected = np.ones((3, 4), dtype=np.float32)
+    expected[0, 0] = -1.0
+    expected[1:, 2:] = -1.0
+    np.testing.assert_array_equal(matrices["phi"], expected)
+    np.testing.assert_array_equal(matrices["time_of_arrival"],
+                                  np.where(expected < 0.0, 0.0, np.nan))
 #+end_src
 
 ** SpaceTimeCube and LazySpaceTimeCube Tests (pyretechnics_test.test_space_time_cube)

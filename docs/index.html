@@ -484,31 +484,32 @@ org_html_manager.setup();  // activate after the parameters are set
 <li><a href="#custom-types-(pyretechnics.py_types)">12.1. Custom Types (pyretechnics.py_types)</a></li>
 <li><a href="#units-conversion-functions-(pyretechnics.conversion)">12.2. Units Conversion Functions (pyretechnics.conversion)</a></li>
 <li><a href="#vector-utility-functions-(pyretechnics.vector_utils)">12.3. Vector Utility Functions (pyretechnics.vector_utils)</a></li>
-<li><a href="#spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)">12.4. SpaceTimeCube and LazySpaceTimeCube Tests (pyretechnics_test.test_space_time_cube)</a></li>
-<li><a href="#loading-landfire-inputs-(pyretechnics.load_landfire)">12.5. Loading LANDFIRE Inputs (pyretechnics.load_landfire)</a>
+<li><a href="#spreadstate-ignition-tests">12.4. SpreadState Ignition Tests (pyretechnics_test.test_eulerian_level_set)</a></li>
+<li><a href="#spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)">12.5. SpaceTimeCube and LazySpaceTimeCube Tests (pyretechnics_test.test_space_time_cube)</a></li>
+<li><a href="#loading-landfire-inputs-(pyretechnics.load_landfire)">12.6. Loading LANDFIRE Inputs (pyretechnics.load_landfire)</a>
 <ul>
-<li><a href="#module-imports-load-landfire">12.5.1. Module Imports</a></li>
-<li><a href="#loading-raster-files-with-python-rasterio">12.5.2. Loading Raster Files with Python Rasterio</a></li>
-<li><a href="#converting-landfire-units-and-datatypes">12.5.3. Converting LANDFIRE Units and Datatypes</a></li>
-<li><a href="#verifying-raster-constraints">12.5.4. Verifying Raster Constraints</a></li>
-<li><a href="#converting-rasters-to-spacetimecubes">12.5.5. Converting Rasters to SpaceTimeCubes</a></li>
-<li><a href="#putting-it-all-together">12.5.6. Putting It All Together</a></li>
+<li><a href="#module-imports-load-landfire">12.6.1. Module Imports</a></li>
+<li><a href="#loading-raster-files-with-python-rasterio">12.6.2. Loading Raster Files with Python Rasterio</a></li>
+<li><a href="#converting-landfire-units-and-datatypes">12.6.3. Converting LANDFIRE Units and Datatypes</a></li>
+<li><a href="#verifying-raster-constraints">12.6.4. Verifying Raster Constraints</a></li>
+<li><a href="#converting-rasters-to-spacetimecubes">12.6.5. Converting Rasters to SpaceTimeCubes</a></li>
+<li><a href="#putting-it-all-together">12.6.6. Putting It All Together</a></li>
 </ul>
 </li>
-<li><a href="#cython-pxd-files">12.6. Cython PXD Files</a>
+<li><a href="#cython-pxd-files">12.7. Cython PXD Files</a>
 <ul>
-<li><a href="#pyretechnics-cy-types-pxd">12.6.1. pyretechnics.cy_types</a></li>
-<li><a href="#pyretechnics-conversion-pxd">12.6.2. pyretechnics.conversion</a></li>
-<li><a href="#pyretechnics-vector-utils-pxd">12.6.3. pyretechnics.vector_utils</a></li>
-<li><a href="#pyretechnics-random-pxd">12.6.4. pyretechnics.random</a></li>
-<li><a href="#pyretechnics-space-time-cube-pxd">12.6.5. pyretechnics.space_time_cube</a></li>
-<li><a href="#pyretechnics-fuel-models-pxd">12.6.6. pyretechnics.fuel_models</a></li>
-<li><a href="#pyretechnics-surface-fire-pxd">12.6.7. pyretechnics.surface_fire</a></li>
-<li><a href="#pyretechnics-crown-fire-pxd">12.6.8. pyretechnics.crown_fire</a></li>
-<li><a href="#pyretechnics-spot-fire-pxd">12.6.9. pyretechnics.spot_fire</a></li>
-<li><a href="#pyretechnics-burn-cells-pxd">12.6.10. pyretechnics.burn_cells</a></li>
-<li><a href="#pyretechnics-narrow-band-tracking-pxd">12.6.11. pyretechnics.narrow_band_tracking</a></li>
-<li><a href="#pyretechnics-eulerian-level-set-pxd">12.6.12. pyretechnics.eulerian_level_set</a></li>
+<li><a href="#pyretechnics-cy-types-pxd">12.7.1. pyretechnics.cy_types</a></li>
+<li><a href="#pyretechnics-conversion-pxd">12.7.2. pyretechnics.conversion</a></li>
+<li><a href="#pyretechnics-vector-utils-pxd">12.7.3. pyretechnics.vector_utils</a></li>
+<li><a href="#pyretechnics-random-pxd">12.7.4. pyretechnics.random</a></li>
+<li><a href="#pyretechnics-space-time-cube-pxd">12.7.5. pyretechnics.space_time_cube</a></li>
+<li><a href="#pyretechnics-fuel-models-pxd">12.7.6. pyretechnics.fuel_models</a></li>
+<li><a href="#pyretechnics-surface-fire-pxd">12.7.7. pyretechnics.surface_fire</a></li>
+<li><a href="#pyretechnics-crown-fire-pxd">12.7.8. pyretechnics.crown_fire</a></li>
+<li><a href="#pyretechnics-spot-fire-pxd">12.7.9. pyretechnics.spot_fire</a></li>
+<li><a href="#pyretechnics-burn-cells-pxd">12.7.10. pyretechnics.burn_cells</a></li>
+<li><a href="#pyretechnics-narrow-band-tracking-pxd">12.7.11. pyretechnics.narrow_band_tracking</a></li>
+<li><a href="#pyretechnics-eulerian-level-set-pxd">12.7.12. pyretechnics.eulerian_level_set</a></li>
 </ul>
 </li>
 </ul>
@@ -10777,6 +10778,10 @@ travel backward in time.
         <span class="org-comment-delimiter"># </span><span class="org-comment">Extract coords
 </span>        <span class="org-variable-name">y</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> ignited_cell[0]
         <span class="org-variable-name">x</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> ignited_cell[1]
+        <span class="org-variable-name">rows</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> <span class="org-keyword">self</span>.cube_shape[1]
+        <span class="org-variable-name">cols</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> <span class="org-keyword">self</span>.cube_shape[2]
+        <span class="org-keyword">if</span> <span class="org-keyword">not</span> spot.is_in_bounds(y, x, rows, cols):
+            <span class="org-keyword">raise</span> <span class="org-type">ValueError</span>(f<span class="org-string">"The cell (</span>{y}<span class="org-string">,</span>{x}<span class="org-string">) is outside the </span>{rows}<span class="org-string">-by-</span>{cols}<span class="org-string"> spread grid."</span>)
         <span class="org-comment-delimiter"># </span><span class="org-comment">Verify that we aren't igniting already burned cells
 </span>        <span class="org-keyword">if</span> (<span class="org-keyword">self</span>.phi[2<span class="org-operator">+</span>y,2<span class="org-operator">+</span>x] <span class="org-operator">&lt;</span> 0.0):
             <span class="org-keyword">raise</span> <span class="org-type">ValueError</span>(f<span class="org-string">"The cell (</span>{y}<span class="org-string">,</span>{x}<span class="org-string">) is already ignited."</span>)
@@ -10797,6 +10802,11 @@ travel backward in time.
         <span class="org-variable-name">cols</span> : <span class="org-type">pyidx</span> <span class="org-operator">=</span> ignition_matrix.shape[1]
         <span class="org-variable-name">min_y</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> lower_left_corner[0]
         <span class="org-variable-name">min_x</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> lower_left_corner[1]
+        <span class="org-variable-name">grid_rows</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> <span class="org-keyword">self</span>.cube_shape[1]
+        <span class="org-variable-name">grid_cols</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> <span class="org-keyword">self</span>.cube_shape[2]
+        <span class="org-keyword">if</span> min_y <span class="org-operator">&lt;</span> 0 <span class="org-keyword">or</span> min_x <span class="org-operator">&lt;</span> 0 <span class="org-keyword">or</span> rows <span class="org-operator">&gt;</span> grid_rows <span class="org-operator">-</span> min_y <span class="org-keyword">or</span> cols <span class="org-operator">&gt;</span> grid_cols <span class="org-operator">-</span> min_x:
+            <span class="org-keyword">raise</span> <span class="org-type">ValueError</span>(f<span class="org-string">"The </span>{rows}<span class="org-string">-by-</span>{cols}<span class="org-string"> ignition matrix at (</span>{min_y}<span class="org-string">,</span>{min_x}<span class="org-string">) extends "</span>
+                             f<span class="org-string">"outside the </span>{grid_rows}<span class="org-string">-by-</span>{grid_cols}<span class="org-string"> spread grid."</span>)
         <span class="org-variable-name">max_y</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> min_y <span class="org-operator">+</span> rows
         <span class="org-variable-name">max_x</span>: <span class="org-type">pyidx</span> <span class="org-operator">=</span> min_x <span class="org-operator">+</span> cols
         y    : pyidx
@@ -19077,8 +19087,60 @@ spread_state.ignite_cell((20,20))
 </div>
 </div>
 </div>
+<div id="outline-container-spreadstate-ignition-tests" class="outline-3">
+<h3 id="spreadstate-ignition-tests"><span class="section-number-3">12.4.</span> SpreadState Ignition Tests (pyretechnics_test.test_eulerian_level_set)</h3>
+<div class="outline-text-3" id="text-spreadstate-ignition-tests">
+<div class="org-src-container">
+<pre class="src src-python" id="test-spread-state-ignition"><code><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
+<span class="org-keyword">import</span> pytest
+<span class="org-keyword">from</span> pyretechnics.eulerian_level_set <span class="org-keyword">import</span> SpreadState
+
+
+<span class="org-type">@pytest.mark.parametrize</span>(<span class="org-string">"cell"</span>, [(<span class="org-operator">-</span>1, 1), (1, <span class="org-operator">-</span>1), (3, 1), (1, 4)])
+<span class="org-keyword">def</span> <span class="org-function-name">test_ignite_cell_rejects_out_of_bounds_coordinate</span>(cell):
+    <span class="org-variable-name">state</span> <span class="org-operator">=</span> SpreadState((1, 3, 4))
+
+    <span class="org-keyword">with</span> pytest.raises(<span class="org-type">ValueError</span>, <span class="org-keyword">match</span><span class="org-operator">=</span><span class="org-string">"outside"</span>):
+        state.ignite_cell(cell)
+
+    <span class="org-variable-name">matrices</span> <span class="org-operator">=</span> state.get_full_matrices()
+    <span class="org-keyword">assert</span> np.<span class="org-builtin">all</span>(matrices[<span class="org-string">"phi"</span>] <span class="org-operator">==</span> 1.0)
+    <span class="org-keyword">assert</span> np.isnan(matrices[<span class="org-string">"time_of_arrival"</span>]).<span class="org-builtin">all</span>()
+
+
+<span class="org-type">@pytest.mark.parametrize</span>(<span class="org-string">"origin"</span>, [(<span class="org-operator">-</span>1, 0), (0, <span class="org-operator">-</span>1), (2, 0), (0, 3)])
+<span class="org-keyword">def</span> <span class="org-function-name">test_ignite_cells_rejects_out_of_bounds_region_without_igniting_cells</span>(origin):
+    <span class="org-variable-name">state</span> <span class="org-operator">=</span> SpreadState((1, 3, 4))
+    <span class="org-variable-name">ignition</span> <span class="org-operator">=</span> np.full((2, 2), <span class="org-operator">-</span>1.0, dtype<span class="org-operator">=</span>np.float32)
+
+    <span class="org-keyword">with</span> pytest.raises(<span class="org-type">ValueError</span>, <span class="org-keyword">match</span><span class="org-operator">=</span><span class="org-string">"outside"</span>):
+        state.ignite_cells(origin, ignition)
+
+    <span class="org-variable-name">matrices</span> <span class="org-operator">=</span> state.get_full_matrices()
+    <span class="org-keyword">assert</span> np.<span class="org-builtin">all</span>(matrices[<span class="org-string">"phi"</span>] <span class="org-operator">==</span> 1.0)
+    <span class="org-keyword">assert</span> np.isnan(matrices[<span class="org-string">"time_of_arrival"</span>]).<span class="org-builtin">all</span>()
+
+
+<span class="org-keyword">def</span> <span class="org-function-name">test_ignition_accepts_cells_at_grid_edges</span>():
+    <span class="org-variable-name">state</span> <span class="org-operator">=</span> SpreadState((1, 3, 4)).set_start_time(0.0)
+    <span class="org-variable-name">ignition</span> <span class="org-operator">=</span> np.full((2, 2), <span class="org-operator">-</span>1.0, dtype<span class="org-operator">=</span>np.float32)
+
+    <span class="org-keyword">assert</span> state.ignite_cell((0, 0)) <span class="org-keyword">is</span> state
+    <span class="org-keyword">assert</span> state.ignite_cells((1, 2), ignition) <span class="org-keyword">is</span> state
+
+    <span class="org-variable-name">matrices</span> <span class="org-operator">=</span> state.get_full_matrices()
+    <span class="org-variable-name">expected</span> <span class="org-operator">=</span> np.ones((3, 4), dtype<span class="org-operator">=</span>np.float32)
+    <span class="org-variable-name">expected</span>[0, 0] <span class="org-operator">=</span> <span class="org-operator">-</span>1.0
+    <span class="org-variable-name">expected</span>[1:, 2:] <span class="org-operator">=</span> <span class="org-operator">-</span>1.0
+    np.testing.assert_array_equal(matrices[<span class="org-string">"phi"</span>], expected)
+    np.testing.assert_array_equal(matrices[<span class="org-string">"time_of_arrival"</span>],
+                                  np.where(expected <span class="org-operator">&lt;</span> 0.0, 0.0, np.nan))
+</code></pre>
+</div>
+</div>
+</div>
 <div id="outline-container-spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)" class="outline-3">
-<h3 id="spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)"><span class="section-number-3">12.4.</span> SpaceTimeCube and LazySpaceTimeCube Tests (pyretechnics_test.test_space_time_cube)</h3>
+<h3 id="spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)"><span class="section-number-3">12.5.</span> SpaceTimeCube and LazySpaceTimeCube Tests (pyretechnics_test.test_space_time_cube)</h3>
 <div class="outline-text-3" id="text-spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)">
 <div class="org-src-container">
 <pre class="src src-python" id="test-space-time-cube"><code><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
@@ -19217,7 +19279,7 @@ spread_state.ignite_cell((20,20))
 </div>
 </div>
 <div id="outline-container-loading-landfire-inputs-(pyretechnics.load_landfire)" class="outline-3">
-<h3 id="loading-landfire-inputs-(pyretechnics.load_landfire)"><span class="section-number-3">12.5.</span> Loading LANDFIRE Inputs (pyretechnics.load_landfire)</h3>
+<h3 id="loading-landfire-inputs-(pyretechnics.load_landfire)"><span class="section-number-3">12.6.</span> Loading LANDFIRE Inputs (pyretechnics.load_landfire)</h3>
 <div class="outline-text-3" id="text-loading-landfire-inputs-(pyretechnics.load_landfire)">
 <p>
 In order to use the functions from <code>pyretechnics.burn_cells</code> (see
@@ -19382,7 +19444,7 @@ raster layers from files on disk into a Python dictionary of
 </p>
 </div>
 <div id="outline-container-module-imports-load-landfire" class="outline-4">
-<h4 id="module-imports-load-landfire"><span class="section-number-4">12.5.1.</span> Module Imports</h4>
+<h4 id="module-imports-load-landfire"><span class="section-number-4">12.6.1.</span> Module Imports</h4>
 <div class="outline-text-4" id="text-module-imports-load-landfire">
 <div class="org-src-container">
 <pre class="src src-python" id="load-landfire-imports"><code><span class="org-keyword">import</span> cython
@@ -19398,7 +19460,7 @@ raster layers from files on disk into a Python dictionary of
 </div>
 </div>
 <div id="outline-container-loading-raster-files-with-python-rasterio" class="outline-4">
-<h4 id="loading-raster-files-with-python-rasterio"><span class="section-number-4">12.5.2.</span> Loading Raster Files with Python Rasterio</h4>
+<h4 id="loading-raster-files-with-python-rasterio"><span class="section-number-4">12.6.2.</span> Loading Raster Files with Python Rasterio</h4>
 <div class="outline-text-4" id="text-loading-raster-files-with-python-rasterio">
 <p>
 We will begin by defining a <code>load_raster</code> function that takes a path
@@ -19484,7 +19546,7 @@ these keys:
 </div>
 </div>
 <div id="outline-container-converting-landfire-units-and-datatypes" class="outline-4">
-<h4 id="converting-landfire-units-and-datatypes"><span class="section-number-4">12.5.3.</span> Converting LANDFIRE Units and Datatypes</h4>
+<h4 id="converting-landfire-units-and-datatypes"><span class="section-number-4">12.6.3.</span> Converting LANDFIRE Units and Datatypes</h4>
 <div class="outline-text-4" id="text-converting-landfire-units-and-datatypes">
 <p>
 The units and datatypes of our LANDFIRE GeoTIFFs are documented in
@@ -19526,7 +19588,7 @@ during the layer loading process.
 </div>
 </div>
 <div id="outline-container-verifying-raster-constraints" class="outline-4">
-<h4 id="verifying-raster-constraints"><span class="section-number-4">12.5.4.</span> Verifying Raster Constraints</h4>
+<h4 id="verifying-raster-constraints"><span class="section-number-4">12.6.4.</span> Verifying Raster Constraints</h4>
 <div class="outline-text-4" id="text-verifying-raster-constraints">
 <p>
 In order to work with the Pyretechnics Fire Spread API, all rasters
@@ -19577,7 +19639,7 @@ Below we implement functions to check these constraints:
 </div>
 </div>
 <div id="outline-container-converting-rasters-to-spacetimecubes" class="outline-4">
-<h4 id="converting-rasters-to-spacetimecubes"><span class="section-number-4">12.5.5.</span> Converting Rasters to SpaceTimeCubes</h4>
+<h4 id="converting-rasters-to-spacetimecubes"><span class="section-number-4">12.6.5.</span> Converting Rasters to SpaceTimeCubes</h4>
 <div class="outline-text-4" id="text-converting-rasters-to-spacetimecubes">
 <p>
 Another requirement of the Pyretechnics Fire Spread API is that each
@@ -19610,7 +19672,7 @@ lookup calls.
 </div>
 </div>
 <div id="outline-container-putting-it-all-together" class="outline-4">
-<h4 id="putting-it-all-together"><span class="section-number-4">12.5.6.</span> Putting It All Together</h4>
+<h4 id="putting-it-all-together"><span class="section-number-4">12.6.6.</span> Putting It All Together</h4>
 <div class="outline-text-4" id="text-putting-it-all-together">
 <p>
 By combining the functions defined in the previous sections, we can
@@ -19631,7 +19693,7 @@ with a <code>SpaceTimeCube</code> object.
 </div>
 </div>
 <div id="outline-container-cython-pxd-files" class="outline-3">
-<h3 id="cython-pxd-files"><span class="section-number-3">12.6.</span> Cython PXD Files</h3>
+<h3 id="cython-pxd-files"><span class="section-number-3">12.7.</span> Cython PXD Files</h3>
 <div class="outline-text-3" id="text-cython-pxd-files">
 <p>
 The following sections contain the PXD (Cython description) files used
@@ -19639,7 +19701,7 @@ by the Cython compiler to enable fast C-level linking between modules.
 </p>
 </div>
 <div id="outline-container-pyretechnics-cy-types-pxd" class="outline-4">
-<h4 id="pyretechnics-cy-types-pxd"><span class="section-number-4">12.6.1.</span> pyretechnics.cy_types</h4>
+<h4 id="pyretechnics-cy-types-pxd"><span class="section-number-4">12.7.1.</span> pyretechnics.cy_types</h4>
 <div class="outline-text-4" id="text-pyretechnics-cy-types-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="cy-types-pxd"><code><span class="org-comment-delimiter">#</span><span class="org-comment">==================================================
@@ -19768,7 +19830,7 @@ cdef struct Pass1CellOutput:
 </div>
 </div>
 <div id="outline-container-pyretechnics-conversion-pxd" class="outline-4">
-<h4 id="pyretechnics-conversion-pxd"><span class="section-number-4">12.6.2.</span> pyretechnics.conversion</h4>
+<h4 id="pyretechnics-conversion-pxd"><span class="section-number-4">12.7.2.</span> pyretechnics.conversion</h4>
 <div class="outline-text-4" id="text-pyretechnics-conversion-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="conversion-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport vec_xy
@@ -19827,7 +19889,7 @@ cpdef <span class="org-builtin">float</span> wind_speed_20ft_to_wind_speed_10m(<
 </div>
 </div>
 <div id="outline-container-pyretechnics-vector-utils-pxd" class="outline-4">
-<h4 id="pyretechnics-vector-utils-pxd"><span class="section-number-4">12.6.3.</span> pyretechnics.vector_utils</h4>
+<h4 id="pyretechnics-vector-utils-pxd"><span class="section-number-4">12.7.3.</span> pyretechnics.vector_utils</h4>
 <div class="outline-text-4" id="text-pyretechnics-vector-utils-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="vector-utils-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport vec_xy, vec_xyz
@@ -19853,7 +19915,7 @@ cpdef vec_xyz rotate_on_sloped_plane(vec_xyz vector, <span class="org-builtin">f
 </div>
 </div>
 <div id="outline-container-pyretechnics-random-pxd" class="outline-4">
-<h4 id="pyretechnics-random-pxd"><span class="section-number-4">12.6.4.</span> pyretechnics.random</h4>
+<h4 id="pyretechnics-random-pxd"><span class="section-number-4">12.7.4.</span> pyretechnics.random</h4>
 <div class="outline-text-4" id="text-pyretechnics-random-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="random-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport pyidx
@@ -19878,7 +19940,7 @@ cdef <span class="org-keyword">class</span> <span class="org-type">BufferedRandG
 </div>
 </div>
 <div id="outline-container-pyretechnics-space-time-cube-pxd" class="outline-4">
-<h4 id="pyretechnics-space-time-cube-pxd"><span class="section-number-4">12.6.5.</span> pyretechnics.space_time_cube</h4>
+<h4 id="pyretechnics-space-time-cube-pxd"><span class="section-number-4">12.7.5.</span> pyretechnics.space_time_cube</h4>
 <div class="outline-text-4" id="text-pyretechnics-space-time-cube-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="space-time-cube-pxd"><code>cimport numpy <span class="org-keyword">as</span> np
@@ -19935,7 +19997,7 @@ cdef <span class="org-keyword">class</span> <span class="org-type">LazySpaceTime
 </div>
 </div>
 <div id="outline-container-pyretechnics-fuel-models-pxd" class="outline-4">
-<h4 id="pyretechnics-fuel-models-pxd"><span class="section-number-4">12.6.6.</span> pyretechnics.fuel_models</h4>
+<h4 id="pyretechnics-fuel-models-pxd"><span class="section-number-4">12.7.6.</span> pyretechnics.fuel_models</h4>
 <div class="outline-text-4" id="text-pyretechnics-fuel-models-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="fuel-models-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport fclaarr, CompactFuelModel, FuelModel
@@ -19976,7 +20038,7 @@ cpdef FuelModel moisturize(FuelModel fuel_model, fclaarr fuel_moisture) noexcept
 </div>
 </div>
 <div id="outline-container-pyretechnics-surface-fire-pxd" class="outline-4">
-<h4 id="pyretechnics-surface-fire-pxd"><span class="section-number-4">12.6.7.</span> pyretechnics.surface_fire</h4>
+<h4 id="pyretechnics-surface-fire-pxd"><span class="section-number-4">12.7.7.</span> pyretechnics.surface_fire</h4>
 <div class="outline-text-4" id="text-pyretechnics-surface-fire-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="surface-fire-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport vec_xyz, fcatarr, fclaarr, FuelModel, ProjectedVectors, \
@@ -20102,7 +20164,7 @@ cpdef SpreadBehavior calc_surface_fire_behavior_in_direction(
 </div>
 </div>
 <div id="outline-container-pyretechnics-crown-fire-pxd" class="outline-4">
-<h4 id="pyretechnics-crown-fire-pxd"><span class="section-number-4">12.6.8.</span> pyretechnics.crown_fire</h4>
+<h4 id="pyretechnics-crown-fire-pxd"><span class="section-number-4">12.7.8.</span> pyretechnics.crown_fire</h4>
 <div class="outline-text-4" id="text-pyretechnics-crown-fire-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="crown-fire-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport vec_xyz, FireBehaviorMax, SpreadBehavior, CrownSpreadInfo
@@ -20187,7 +20249,7 @@ cpdef SpreadBehavior calc_combined_fire_behavior(
 </div>
 </div>
 <div id="outline-container-pyretechnics-spot-fire-pxd" class="outline-4">
-<h4 id="pyretechnics-spot-fire-pxd"><span class="section-number-4">12.6.9.</span> pyretechnics.spot_fire</h4>
+<h4 id="pyretechnics-spot-fire-pxd"><span class="section-number-4">12.7.9.</span> pyretechnics.spot_fire</h4>
 <div class="outline-text-4" id="text-pyretechnics-spot-fire-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="spot-fire-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport pyidx, vec_xy, coord_yx, coord_tyx, SpreadBehavior, SpotConfig, JumpDistribution
@@ -20294,7 +20356,7 @@ cdef <span class="org-builtin">tuple</span> spread_firebrands(
 </div>
 </div>
 <div id="outline-container-pyretechnics-burn-cells-pxd" class="outline-4">
-<h4 id="pyretechnics-burn-cells-pxd"><span class="section-number-4">12.6.10.</span> pyretechnics.burn_cells</h4>
+<h4 id="pyretechnics-burn-cells-pxd"><span class="section-number-4">12.7.10.</span> pyretechnics.burn_cells</h4>
 <div class="outline-text-4" id="text-pyretechnics-burn-cells-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="burn-cells-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport pyidx, coord_tyx
@@ -20350,7 +20412,7 @@ cpdef <span class="org-builtin">dict</span> burn_cells_by_time_of_arrival(
 </div>
 </div>
 <div id="outline-container-pyretechnics-narrow-band-tracking-pxd" class="outline-4">
-<h4 id="pyretechnics-narrow-band-tracking-pxd"><span class="section-number-4">12.6.11.</span> pyretechnics.narrow_band_tracking</h4>
+<h4 id="pyretechnics-narrow-band-tracking-pxd"><span class="section-number-4">12.7.11.</span> pyretechnics.narrow_band_tracking</h4>
 <div class="outline-text-4" id="text-pyretechnics-narrow-band-tracking-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="narrow-band-tracking-pxd"><code><span class="org-keyword">from</span> pyretechnics.cy_types cimport pyidx, coord_yx
@@ -20393,7 +20455,7 @@ cdef TrackedCellsIterator tracked_cells_iterator(NarrowBandTracker tracked_cells
 </div>
 </div>
 <div id="outline-container-pyretechnics-eulerian-level-set-pxd" class="outline-4">
-<h4 id="pyretechnics-eulerian-level-set-pxd"><span class="section-number-4">12.6.12.</span> pyretechnics.eulerian_level_set</h4>
+<h4 id="pyretechnics-eulerian-level-set-pxd"><span class="section-number-4">12.7.12.</span> pyretechnics.eulerian_level_set</h4>
 <div class="outline-text-4" id="text-pyretechnics-eulerian-level-set-pxd">
 <div class="org-src-container">
 <pre class="src src-python" id="eulerian-level-set-pxd"><code><span class="org-comment-delimiter"># </span><span class="org-comment">from pyretechnics.cy_types cimport pyidx, vec_xy, vec_xyz, coord_yx, coord_tyx, \

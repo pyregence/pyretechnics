@@ -341,6 +341,10 @@ class SpreadState:
         # Extract coords
         y: pyidx = ignited_cell[0]
         x: pyidx = ignited_cell[1]
+        rows: pyidx = self.cube_shape[1]
+        cols: pyidx = self.cube_shape[2]
+        if not spot.is_in_bounds(y, x, rows, cols):
+            raise ValueError(f"The cell ({y},{x}) is outside the {rows}-by-{cols} spread grid.")
         # Verify that we aren't igniting already burned cells
         if (self.phi[2+y,2+x] < 0.0):
             raise ValueError(f"The cell ({y},{x}) is already ignited.")
@@ -361,6 +365,11 @@ class SpreadState:
         cols : pyidx = ignition_matrix.shape[1]
         min_y: pyidx = lower_left_corner[0]
         min_x: pyidx = lower_left_corner[1]
+        grid_rows: pyidx = self.cube_shape[1]
+        grid_cols: pyidx = self.cube_shape[2]
+        if min_y < 0 or min_x < 0 or rows > grid_rows - min_y or cols > grid_cols - min_x:
+            raise ValueError(f"The {rows}-by-{cols} ignition matrix at ({min_y},{min_x}) extends "
+                             f"outside the {grid_rows}-by-{grid_cols} spread grid.")
         max_y: pyidx = min_y + rows
         max_x: pyidx = min_x + cols
         y    : pyidx
