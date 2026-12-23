@@ -2904,6 +2904,7 @@ def spread_fire_with_phi_field(space_time_cubes      : dict[str, ISpaceTimeCube]
 
     # FIXME: I don't think the "no burnable cells" condition can ever be met currently.
     # Spread the fire until an exit condition is reached
+    remaining_time_in_band      : cy.float = band_duration - (start_time % band_duration)
     remaining_time_in_simulation: cy.float = max_stop_time - start_time
     early_exit_threshold        : cy.float = 1.0 / 60.0 # 1 second
     stop_time                   : cy.float = -1.0
@@ -2916,8 +2917,10 @@ def spread_fire_with_phi_field(space_time_cubes      : dict[str, ISpaceTimeCube]
         sim_state                    = spread_one_timestep(sim_state,
                                                            spread_inputs,
                                                            fb_opts,
-                                                           remaining_time_in_simulation)
+                                                           min(remaining_time_in_band,
+                                                               remaining_time_in_simulation))
         stop_time                    = sim_state["simulation_time"]
+        remaining_time_in_band       = band_duration - (stop_time % band_duration)
         remaining_time_in_simulation = max_stop_time - stop_time
 
     # Determine the stop_condition

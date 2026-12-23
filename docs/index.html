@@ -14081,7 +14081,8 @@ simulation loop.
 
     <span class="org-comment-delimiter"># </span><span class="org-comment">FIXME: I don't think the "no burnable cells" condition can ever be met currently.
 </span>    <span class="org-comment-delimiter"># </span><span class="org-comment">Spread the fire until an exit condition is reached
-</span>    <span class="org-variable-name">remaining_time_in_simulation</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> max_stop_time <span class="org-operator">-</span> start_time
+</span>    <span class="org-variable-name">remaining_time_in_band</span>      : <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> band_duration <span class="org-operator">-</span> (start_time <span class="org-operator">%</span> band_duration)
+    <span class="org-variable-name">remaining_time_in_simulation</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> max_stop_time <span class="org-operator">-</span> start_time
     <span class="org-variable-name">early_exit_threshold</span>        : <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> 1.0 <span class="org-operator">/</span> 60.0 <span class="org-comment-delimiter"># </span><span class="org-comment">1 second
 </span>    <span class="org-variable-name">stop_time</span>                   : <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> <span class="org-operator">-</span>1.0
     <span class="org-keyword">while</span>((remaining_time_in_simulation <span class="org-operator">&gt;</span> early_exit_threshold) <span class="org-comment-delimiter"># </span><span class="org-comment">1. There is still time left in the simulation
@@ -14093,8 +14094,10 @@ simulation loop.
         <span class="org-variable-name">sim_state</span>                    <span class="org-operator">=</span> spread_one_timestep(sim_state,
                                                            spread_inputs,
                                                            fb_opts,
-                                                           remaining_time_in_simulation)
+                                                           <span class="org-builtin">min</span>(remaining_time_in_band,
+                                                               remaining_time_in_simulation))
         <span class="org-variable-name">stop_time</span>                    <span class="org-operator">=</span> sim_state[<span class="org-string">"simulation_time"</span>]
+        <span class="org-variable-name">remaining_time_in_band</span>       <span class="org-operator">=</span> band_duration <span class="org-operator">-</span> (stop_time <span class="org-operator">%</span> band_duration)
         <span class="org-variable-name">remaining_time_in_simulation</span> <span class="org-operator">=</span> max_stop_time <span class="org-operator">-</span> stop_time
 
     <span class="org-comment-delimiter"># </span><span class="org-comment">Determine the stop_condition
@@ -14297,10 +14300,10 @@ Stop Time: 2550.0 (minutes)
 Stop Condition: max duration reached
 
 Phi (phi &lt;= 0: burned, phi &gt; 0: unburned
-{'Min': np.float32(-0.92554456),
+{'Min': np.float32(-0.92557514),
  'Max': np.float32(1.0),
- 'Mean': np.float32(0.9063243),
- 'Stdev': np.float32(0.3878721)}
+ 'Mean': np.float32(0.90632266),
+ 'Stdev': np.float32(0.3879162)}
 
 Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
 {'Min': np.uint8(1),
@@ -14309,34 +14312,34 @@ Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
  'Stdev': np.float64(0.0)}
 
 Spread Rate (m/min)
-{'Min': np.float32(0.16077128),
- 'Max': np.float32(2.2963135),
- 'Mean': np.float32(1.1945546),
- 'Stdev': np.float32(0.625517)}
+{'Min': np.float32(0.16077165),
+ 'Max': np.float32(2.296468),
+ 'Mean': np.float32(1.1953866),
+ 'Stdev': np.float32(0.627033)}
 
 Spread Direction (degrees clockwise from North)
-{'Min': np.float32(1.9940022),
- 'Max': np.float32(359.45844),
- 'Mean': np.float32(195.13614),
- 'Stdev': np.float32(116.97418)}
+{'Min': np.float32(0.17861441),
+ 'Max': np.float32(359.0767),
+ 'Mean': np.float32(194.3918),
+ 'Stdev': np.float32(117.095634)}
 
 Fireline Intensity (kW/m)
-{'Min': np.float32(2.2772405),
- 'Max': np.float32(32.526073),
- 'Mean': np.float32(16.920237),
- 'Stdev': np.float32(8.86012)}
+{'Min': np.float32(2.2772458),
+ 'Max': np.float32(32.52826),
+ 'Mean': np.float32(16.932024),
+ 'Stdev': np.float32(8.881593)}
 
 Flame Length (meters)
-{'Min': np.float32(0.113121204),
- 'Max': np.float32(0.3843815),
- 'Mean': np.float32(0.2734997),
- 'Stdev': np.float32(0.07289634)}
+{'Min': np.float32(0.11312132),
+ 'Max': np.float32(0.3843934),
+ 'Mean': np.float32(0.27356187),
+ 'Stdev': np.float32(0.07299966)}
 
 Time of Arrival (minutes)
 {'Min': np.float32(2081.852),
- 'Max': np.float32(2547.9133),
- 'Mean': np.float32(2385.5022),
- 'Stdev': np.float32(116.77271)}
+ 'Max': np.float32(2547.9607),
+ 'Mean': np.float32(2385.527),
+ 'Stdev': np.float32(116.77631)}
 </pre>
 </div>
 </li>
@@ -14821,8 +14824,8 @@ Stop Condition: max duration reached
 Phi (phi &lt;= 0: burned, phi &gt; 0: unburned
 {'Min': np.float32(-1.0),
  'Max': np.float32(1.0),
- 'Mean': np.float32(0.71317345),
- 'Stdev': np.float32(0.63138574)}
+ 'Mean': np.float32(0.7196105),
+ 'Stdev': np.float32(0.6206523)}
 
 Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
 {'Min': np.uint8(1),
@@ -14831,98 +14834,106 @@ Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
  'Stdev': np.float64(0.0)}
 
 Spread Rate (m/min)
-{'Min': np.float32(0.16055909),
- 'Max': np.float32(2.2964687),
- 'Mean': np.float32(1.4940218),
- 'Stdev': np.float32(0.6881962)}
+{'Min': np.float32(0.16055521),
+ 'Max': np.float32(2.296469),
+ 'Mean': np.float32(1.4918492),
+ 'Stdev': np.float32(0.693915)}
 
 Spread Direction (degrees clockwise from North)
-{'Min': np.float32(0.6275849),
- 'Max': np.float32(359.89905),
- 'Mean': np.float32(164.18701),
- 'Stdev': np.float32(127.15898)}
+{'Min': np.float32(0.062106524),
+ 'Max': np.float32(359.76657),
+ 'Mean': np.float32(170.038),
+ 'Stdev': np.float32(132.207)}
 
 Fireline Intensity (kW/m)
-{'Min': np.float32(2.274235),
- 'Max': np.float32(32.52827),
- 'Mean': np.float32(21.162033),
- 'Stdev': np.float32(9.747937)}
+{'Min': np.float32(2.27418),
+ 'Max': np.float32(32.528275),
+ 'Mean': np.float32(21.131258),
+ 'Stdev': np.float32(9.828941)}
 
 Flame Length (meters)
-{'Min': np.float32(0.1130525),
+{'Min': np.float32(0.11305124),
  'Max': np.float32(0.38439345),
- 'Mean': np.float32(0.30407032),
- 'Stdev': np.float32(0.07810408)}
+ 'Mean': np.float32(0.30368575),
+ 'Stdev': np.float32(0.07865049)}
 
 Time of Arrival (minutes)
 {'Min': np.float32(2081.852),
- 'Max': np.float32(2549.9265),
- 'Mean': np.float32(2407.1692),
- 'Stdev': np.float32(102.33414)}
+ 'Max': np.float32(2550.0),
+ 'Mean': np.float32(2419.8743),
+ 'Stdev': np.float32(104.506035)}
 
 Future Spot Ignitions:
-{2550.45703125: {(95, 47)},
- 2550.852294921875: {(87, 37)},
- 2550.93896484375: {(92, 41)},
- 2551.01171875: {(65, 75)},
- 2551.0771484375: {(68, 28)},
- 2551.452880859375: {(66, 75)},
- 2551.677001953125: {(81, 36)},
- 2552.345947265625: {(81, 74)},
- 2552.68212890625: {(81, 35)},
- 2553.10205078125: {(94, 50)},
- 2553.343994140625: {(97, 55)},
- 2554.3759765625: {(87, 59)},
- 2554.402099609375: {(87, 58)},
- 2554.9951171875: {(80, 68)},
- 2556.635498046875: {(78, 32)},
- 2558.4677734375: {(92, 38)},
- 2558.884521484375: {(83, 40)},
- 2559.06396484375: {(47, 49)},
- 2559.979736328125: {(60, 79)},
- 2561.0: {(81, 65)},
- 2561.268798828125: {(86, 58)},
- 2563.274658203125: {(81, 74)},
- 2565.331298828125: {(66, 79)},
- 2565.522705078125: {(84, 71)},
- 2566.02490234375: {(69, 78)},
- 2566.51025390625: {(87, 52), (89, 52)},
- 2567.084228515625: {(86, 65)},
- 2567.610107421875: {(81, 75)},
- 2567.80810546875: {(88, 38), (96, 44), (89, 34)},
- 2568.060302734375: {(89, 44)},
- 2569.0361328125: {(60, 72)},
- 2569.083740234375: {(91, 44)},
- 2570.712890625: {(91, 44)},
- 2572.74169921875: {(51, 43)},
- 2574.04443359375: {(94, 49)},
- 2574.22802734375: {(85, 68)},
- 2574.310302734375: {(94, 50)},
- 2574.4716796875: {(65, 77), (68, 78)},
- 2574.9755859375: {(73, 80)},
- 2575.160888671875: {(85, 66), (69, 77)},
- 2575.209228515625: {(95, 46)},
- 2575.345703125: {(87, 50)},
- 2575.988525390625: {(67, 25), (68, 22)},
- 2577.4248046875: {(91, 49)},
- 2577.693603515625: {(81, 36)},
- 2578.118408203125: {(92, 60)},
- 2578.92041015625: {(88, 46)},
- 2580.1201171875: {(89, 70)},
- 2580.56787109375: {(91, 55)},
- 2580.878173828125: {(86, 68), (85, 70)},
- 2580.94140625: {(85, 65)},
- 2582.059326171875: {(86, 65)},
- 2582.513916015625: {(58, 76)},
- 2582.754150390625: {(86, 64)},
- 2582.821044921875: {(64, 76)},
- 2583.43505859375: {(97, 64), (98, 57)},
- 2583.483642578125: {(82, 76)},
- 2586.32666015625: {(69, 80)},
- 2588.114013671875: {(88, 38)},
- 2593.70849609375: {(65, 83), (64, 82)},
- 2602.1689453125: {(70, 34)},
- 2607.730224609375: {(76, 38)}}
+{2550.052978515625: {(66, 78)},
+ 2550.848876953125: {(76, 75)},
+ 2552.036376953125: {(55, 72)},
+ 2552.15087890625: {(85, 45), (87, 43)},
+ 2553.79638671875: {(76, 36)},
+ 2554.54541015625: {(79, 34)},
+ 2554.978271484375: {(81, 46)},
+ 2555.3759765625: {(78, 75)},
+ 2555.536865234375: {(70, 78)},
+ 2555.640380859375: {(78, 50)},
+ 2556.4140625: {(71, 80)},
+ 2557.252685546875: {(69, 21)},
+ 2557.583251953125: {(76, 24)},
+ 2559.69482421875: {(82, 71)},
+ 2560.6591796875: {(69, 77), (70, 80)},
+ 2560.983642578125: {(87, 44)},
+ 2561.183349609375: {(53, 72)},
+ 2561.2578125: {(72, 20)},
+ 2562.2021484375: {(82, 67)},
+ 2562.6708984375: {(80, 73)},
+ 2562.99365234375: {(80, 48)},
+ 2563.114990234375: {(77, 44)},
+ 2563.631103515625: {(72, 27), (76, 24)},
+ 2564.369140625: {(71, 23), (71, 24)},
+ 2564.635986328125: {(77, 59)},
+ 2566.082275390625: {(85, 65)},
+ 2566.50048828125: {(48, 63)},
+ 2566.60302734375: {(80, 50), (81, 54)},
+ 2566.686279296875: {(55, 36)},
+ 2567.005615234375: {(76, 55)},
+ 2567.499267578125: {(73, 16)},
+ 2567.60791015625: {(70, 30)},
+ 2568.469970703125: {(84, 28), (82, 32)},
+ 2568.8486328125: {(56, 72)},
+ 2570.42578125: {(78, 75)},
+ 2570.9609375: {(83, 31)},
+ 2571.46728515625: {(80, 53)},
+ 2572.898681640625: {(77, 32)},
+ 2573.22021484375: {(66, 77)},
+ 2573.906982421875: {(72, 36)},
+ 2574.342041015625: {(70, 80)},
+ 2574.783203125: {(78, 35)},
+ 2575.36474609375: {(74, 29), (58, 34), (87, 60), (54, 33)},
+ 2575.96435546875: {(83, 32)},
+ 2576.88525390625: {(75, 25)},
+ 2576.953125: {(78, 59)},
+ 2577.506103515625: {(89, 33)},
+ 2578.2158203125: {(82, 58), (80, 48)},
+ 2578.324951171875: {(72, 76)},
+ 2578.644287109375: {(72, 76)},
+ 2579.400146484375: {(83, 36), (79, 33)},
+ 2579.851318359375: {(92, 24)},
+ 2580.024169921875: {(55, 76)},
+ 2580.62744140625: {(72, 83)},
+ 2581.12060546875: {(85, 66)},
+ 2582.390869140625: {(85, 64)},
+ 2582.6943359375: {(70, 30)},
+ 2582.717529296875: {(91, 58)},
+ 2583.18603515625: {(88, 42)},
+ 2583.3857421875: {(82, 34)},
+ 2584.040771484375: {(69, 79)},
+ 2584.87939453125: {(70, 27)},
+ 2587.84130859375: {(86, 46)},
+ 2590.5595703125: {(52, 73)},
+ 2590.669921875: {(53, 76)},
+ 2591.382080078125: {(83, 57)},
+ 2601.822998046875: {(52, 67)},
+ 2602.1484375: {(75, 33)},
+ 2603.975341796875: {(69, 13)},
+ 2607.81982421875: {(59, 27)}}
 </pre>
 </div>
 </li>
@@ -15519,14 +15530,14 @@ Stop Condition (Main): max duration reached
 Stop Condition (Fork): max duration reached
 
 Phi (phi &lt;= 0: burned, phi &gt; 0: unburned
-Main: {'Min': np.float32(-0.92529535),
+Main: {'Min': np.float32(-0.92533255),
  'Max': np.float32(1.0),
- 'Mean': np.float32(0.7955318),
- 'Stdev': np.float32(0.560916)}
-Fork: {'Min': np.float32(-0.92529535),
+ 'Mean': np.float32(0.7955068),
+ 'Stdev': np.float32(0.56102455)}
+Fork: {'Min': np.float32(-0.92533255),
  'Max': np.float32(1.0),
- 'Mean': np.float32(0.7995639),
- 'Stdev': np.float32(0.5577172)}
+ 'Mean': np.float32(0.7995221),
+ 'Stdev': np.float32(0.55783993)}
 
 Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
 Main: {'Min': np.uint8(1),
@@ -15539,54 +15550,54 @@ Fork: {'Min': np.uint8(1),
  'Stdev': np.float64(0.0)}
 
 Spread Rate (m/min)
-Main: {'Min': np.float32(0.16077128),
- 'Max': np.float32(2.2964315),
- 'Mean': np.float32(1.191673),
- 'Stdev': np.float32(0.6304963)}
-Fork: {'Min': np.float32(0.16077128),
- 'Max': np.float32(2.2964315),
- 'Mean': np.float32(1.1753283),
- 'Stdev': np.float32(0.6232901)}
+Main: {'Min': np.float32(0.16077165),
+ 'Max': np.float32(2.296468),
+ 'Mean': np.float32(1.1922708),
+ 'Stdev': np.float32(0.63177896)}
+Fork: {'Min': np.float32(0.16077165),
+ 'Max': np.float32(2.296468),
+ 'Mean': np.float32(1.1758922),
+ 'Stdev': np.float32(0.6245364)}
 
 Spread Direction (degrees clockwise from North)
-Main: {'Min': np.float32(1.0845373),
- 'Max': np.float32(359.45844),
- 'Mean': np.float32(193.19345),
- 'Stdev': np.float32(116.74348)}
-Fork: {'Min': np.float32(1.1319),
- 'Max': np.float32(359.45844),
- 'Mean': np.float32(195.22275),
- 'Stdev': np.float32(116.035866)}
+Main: {'Min': np.float32(0.17861441),
+ 'Max': np.float32(359.89417),
+ 'Mean': np.float32(193.1606),
+ 'Stdev': np.float32(116.740685)}
+Fork: {'Min': np.float32(0.17861441),
+ 'Max': np.float32(359.52264),
+ 'Mean': np.float32(194.8682),
+ 'Stdev': np.float32(116.0676)}
 
 Fireline Intensity (kW/m)
-Main: {'Min': np.float32(2.2772405),
- 'Max': np.float32(32.527744),
- 'Mean': np.float32(16.879421),
- 'Stdev': np.float32(8.930649)}
-Fork: {'Min': np.float32(2.2772405),
- 'Max': np.float32(32.527744),
- 'Mean': np.float32(16.64791),
- 'Stdev': np.float32(8.828576)}
+Main: {'Min': np.float32(2.2772458),
+ 'Max': np.float32(32.52826),
+ 'Mean': np.float32(16.887888),
+ 'Stdev': np.float32(8.948816)}
+Fork: {'Min': np.float32(2.2772458),
+ 'Max': np.float32(32.52826),
+ 'Mean': np.float32(16.655895),
+ 'Stdev': np.float32(8.84623)}
 
 Flame Length (meters)
-Main: {'Min': np.float32(0.113121204),
- 'Max': np.float32(0.3843906),
- 'Mean': np.float32(0.27317166),
- 'Stdev': np.float32(0.07285855)}
-Fork: {'Min': np.float32(0.113121204),
- 'Max': np.float32(0.3843906),
- 'Mean': np.float32(0.27146405),
- 'Stdev': np.float32(0.072314404)}
+Main: {'Min': np.float32(0.11312132),
+ 'Max': np.float32(0.3843934),
+ 'Mean': np.float32(0.27321294),
+ 'Stdev': np.float32(0.07294336)}
+Fork: {'Min': np.float32(0.11312132),
+ 'Max': np.float32(0.3843934),
+ 'Mean': np.float32(0.27150276),
+ 'Stdev': np.float32(0.07239663)}
 
 Time of Arrival (minutes)
 Main: {'Min': np.float32(2081.852),
- 'Max': np.float32(2789.606),
- 'Mean': np.float32(2543.9004),
- 'Stdev': np.float32(173.16722)}
+ 'Max': np.float32(2789.6826),
+ 'Mean': np.float32(2543.9302),
+ 'Stdev': np.float32(173.17198)}
 Fork: {'Min': np.float32(2081.852),
- 'Max': np.float32(2789.6057),
- 'Mean': np.float32(2539.8635),
- 'Stdev': np.float32(171.96436)}
+ 'Max': np.float32(2789.6829),
+ 'Mean': np.float32(2539.8933),
+ 'Stdev': np.float32(171.96962)}
 </pre>
 </div>
 </li>
