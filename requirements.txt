@@ -7,12 +7,12 @@ snakeviz ~= 2.2.2
 twine ~= 5.1.1
 pkginfo ~= 1.10
 # Notebook programming examples
-matplotlib ~= 3.8.2
-dask ~= 2024.4.2
-distributed ~= 2024.4.2
+matplotlib >= 3.8.4, < 4
+dask >= 2024.5.1
+distributed >= 2024.5.1
 # Runtime dependencies
-numpy ~= 1.26.2
-scipy ~= 1.12.0
+numpy >= 2, < 3
+scipy >= 1.13, < 2
 rasterio ~= 1.4.3
 sortedcontainers ~= 2.4.0
 Cython ~= 3.0.11

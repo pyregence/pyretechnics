@@ -1,8 +1,6 @@
 (define-module (python-pyretechnics-package)
   #:use-module ((gnu packages base)            #:select (coreutils))
-  #:use-module ((gnu packages certs)           #:select (nss-certs))
-  #:use-module ((gnu packages check)           #:select (python-pytest
-                                                         python-pytest-cov))
+  #:use-module ((gnu packages check)           #:select (python-pytest))
   #:use-module ((gnu packages emacs)           #:select (emacs-no-x))
   #:use-module ((gnu packages emacs-build)     #:select (emacs-dash
                                                          emacs-s
@@ -13,40 +11,43 @@
                                                          emacs-string-inflection
                                                          emacs-org
                                                          emacs-parsebib))
+  #:use-module ((gnu packages nss)             #:select (nss-certs))
   #:use-module ((gnu packages python)          #:select (python-wrapper))
-  #:use-module ((gnu packages python-build)    #:select (python-setuptools-next
+  #:use-module ((gnu packages python-build)    #:select (python-setuptools
                                                          python-wheel
                                                          python-pypa-build
                                                          python-pyparsing))
-  #:use-module ((gnu packages python-science)  #:select (python-distributed
+  #:use-module ((gnu packages python-science)  #:select (python-dask
+                                                         python-distributed
                                                          python-scipy))
-  #:use-module ((gnu packages python-web)      #:select (python-tornado-6))
+  #:use-module ((gnu packages python-web)      #:select (python-tornado))
   #:use-module ((gnu packages python-xyz)      #:select (python-numpy
                                                          python-rasterio
                                                          python-matplotlib
                                                          python-sortedcontainers
-                                                         python-cython-3
+                                                         python-cython
                                                          python-twine
-                                                         python-dask
+                                                         python-pkginfo
                                                          python-fsspec))
   #:use-module ((gnu packages tls)             #:select (openssl))
   #:use-module ((gnu packages version-control) #:select (git))
   #:use-module ((guix build-system emacs)      #:select (emacs-build-system))
-  #:use-module ((guix build-system python)     #:select (pypi-uri))
-  #:use-module ((guix build-system pyproject)  #:select (pyproject-build-system))
+  #:use-module ((guix build-system pyproject)  #:select (pyproject-build-system
+                                                         pypi-uri))
   #:use-module ((guix download)                #:select (url-fetch))
   #:use-module ((guix gexp)                    #:select (local-file))
   #:use-module ((guix git-download)            #:select (git-predicate
                                                          git-fetch
                                                          git-reference
                                                          git-file-name))
-  #:use-module ((guix licenses)                #:select (epl2.0 bsd-3 expat gpl3))
+  #:use-module ((guix licenses)                #:select (epl2.0 bsd-3 gpl3))
   #:use-module ((guix packages)                #:select (package
                                                          origin
                                                          base32
                                                          package-propagated-inputs
                                                          package-native-inputs))
-  #:use-module ((guix utils)                   #:select (current-source-directory)))
+  #:use-module ((guix utils)                   #:select (current-source-directory))
+  #:use-module ((srfi srfi-1)                  #:select (alist-delete)))
 
 ;;============================================================
 ;; Utility Functions
@@ -71,27 +72,23 @@
             (sha256 (base32 "10vx7b0rn3gams2qk0dj5xkbiavh8x13hykm2kzk581lirpqq0h8"))))
    (build-system pyproject-build-system)
    (arguments `(#:tests? #f))
-   (propagated-inputs (list python-tornado-6))
-   (native-inputs (list python-setuptools-next python-wheel))
+   (propagated-inputs (list python-tornado))
+   (native-inputs (list python-setuptools python-wheel))
    (home-page "https://jiffyclub.github.io/snakeviz/")
    (synopsis "A web-based viewer for Python profiler output")
    (description "This package provides a web-based viewer for Python profiler output.")
    (license bsd-3)))
 
-(define-public python-pkginfo
+;; Cython 3.2 rejects the signatures shared by Pyretechnics' .py and .pxd files.
+(define python-cython-3.0
   (package
-   (name "python-pkginfo")
-   (version "1.12.1.2")
+   (inherit python-cython)
+   (version "3.0.12")
    (source (origin
             (method url-fetch)
-            (uri (pypi-uri "pkginfo" version))
-            (sha256 (base32 "0ysbl0rhy8chvx58zi5qb61jli76dcyblklnc0118vy39a15gnaw"))))
-   (build-system pyproject-build-system)
-   (native-inputs (list python-pytest python-pytest-cov python-setuptools-next python-wheel))
-   (home-page "https://code.launchpad.net/~tseaver/pkginfo/trunk")
-   (synopsis "Query metadata from sdists / bdists / installed packages.")
-   (description "Query metadata from sdists / bdists / installed packages.")
-   (license expat)))
+            (uri (pypi-uri "cython" version))
+            (sha256 (base32 "1g71mv8ywixvs0yn59kzqzvi0421jmxh2zf950g6fv77ghlvp25r"))))
+   (arguments '(#:tests? #f))))
 
 (define-public python-rasterio-next
   (package
@@ -103,19 +100,13 @@
             (sha256 (base32 "02immzrf8g3ms75nrld4n1jp42www3s1r2n7nan9swy4qzdha7r0"))))
    (propagated-inputs (cons python-pyparsing
                             (map cadr
-                                 (assoc-remove!
-                                  (assoc-remove!
-                                   (package-propagated-inputs python-rasterio)
-                                   "python-snuggs")
-                                  "python-setuptools"))))
+                                 (alist-delete "python-snuggs"
+                                               (alist-delete "python-setuptools"
+                                                             (package-propagated-inputs python-rasterio))))))
    (native-inputs (cons* python-fsspec
                          python-numpy
-                         python-setuptools-next
-                         python-cython-3
-                         (map cadr
-                              (assoc-remove!
-                               (package-native-inputs python-rasterio)
-                               "python-cython"))))))
+                         python-setuptools
+                         (map cadr (package-native-inputs python-rasterio))))))
 
 (define-public emacs-citeproc
   (package
@@ -131,6 +122,7 @@
      (sha256
       (base32 "14ak77wip6bp051s95sm1q38bda82ri3bmyvcyqp9h9w72cxwlv1"))))
    (build-system emacs-build-system)
+   (arguments '(#:tests? #f)) ; Upstream tests require extra data.
    (propagated-inputs (list emacs-dash
                             emacs-s
                             emacs-f
@@ -178,7 +170,7 @@ described in the Citation Style Language (CSL).")
                    ;; Python3
                    python-wrapper
                    ;; Build/Test/Profile/Deploy utilities
-                   python-setuptools-next
+                   python-setuptools
                    python-wheel
                    python-pypa-build
                    python-pytest
@@ -195,7 +187,7 @@ described in the Citation Style Language (CSL).")
                        python-scipy
                        python-rasterio-next
                        python-sortedcontainers
-                       python-cython-3))
+                       python-cython-3.0))
    (synopsis "A Python library for simulating fire behavior in a variety of ways.")
    (description "A Python library for simulating fire behavior in a variety of ways.")
    (home-page "https://github.com/pyregence/pyretechnics/")
