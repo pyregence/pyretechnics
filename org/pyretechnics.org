@@ -438,9 +438,10 @@ equation:
     \frac{\partial}{\partial t}\phi(\vec{x}, t) = - H_V(\nabla \phi(\vec{x}, t), Z(\vec{x}, t), \theta)
 \end{align}
 
-In the above $\phi(\vec{x}, t) \in \mathbb{R}$ is a scalar field
-representing the state of the fire: at time $t$, the burned region is
-given by the /0-sublevel set/ $\{\vec{x} | \phi(\vec{x}, t) < 0 \}$.
+The scalar field $\phi(\vec{x}, t) \in \mathbb{R}$ represents the
+state of the fire. At time $t$, the fire front is the /zero level set/
+$\{\vec{x} | \phi(\vec{x}, t) = 0 \}$, and the burned region is the
+/zero sublevel set/ $\{\vec{x} | \phi(\vec{x}, t) \leq 0 \}$.
 $\nabla \phi(\vec{x}, t)$ is the spatial gradient of $\phi$, and
 $H_V(\vec{p}, Z, \theta)$ is the /Hamiltonian/ function derived from
 $V$:
@@ -9311,9 +9312,9 @@ unit vector, then $H(\vec{n}, \mathbf{x}, t)$ is the front-normal
 spread rate at space-time coordinates $(\mathbf{x}, t) \in
 \mathbb{R}^2 \times \mathbb{R}$.
 
-By definition, the burned region at time $t$ is the zero-sublevel set
-of $\phi(\cdot, t)$ (i.e., the region where $\phi$ is negative or
-zero). Thus, the gradient $\nabla_\mathbf{x} \phi$ points outward in
+At time $t$, the fire front is the zero level set, where $\phi = 0$.
+The burned region is the zero sublevel set, where $\phi \leq 0$.
+Thus, the gradient $\nabla_\mathbf{x} \phi$ points outward in
 the front-normal direction (with the nuance that $\vec{n}$ is
 front-normal only in the horizontal plane, not the front-tangential
 plane, which means that $\vec{n}$ and $H(\vec{n})$ are somewhat
