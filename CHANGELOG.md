@@ -1,3 +1,12 @@
+# Version 2026.12.23
+
+## Changes for Developers
+- Updated Python dependencies to support Numpy 2.
+
+## Changes for Users
+- Added INSTALL.md with installation instructions and added a pointer to it in README.md.
+- Update dual license terms to EPLv2 + Commons Clause OR Pyretechnics Commercial License.
+
 # Version 2026.11.20
 
 ## Changes for Developers
