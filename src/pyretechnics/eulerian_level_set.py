@@ -1924,36 +1924,43 @@ def refresh_inputs_if_needed(spread_inputs: SpreadInputs,
     Refreshes the data input columns and refresh timestamps if needed.
     Mutates `tca` and returns an integer indicating which downstream computations need to be recomputed.
     """
-    stc_list       : list[ISpaceTimeCube]|None = None
-    recompute_level: cy.uint                   = 0
-    k              : pyidx
+    stc_list         : list[ISpaceTimeCube]|None = None
+    recompute_level  : cy.uint                   = 0
+    band_duration    : cy.float                  = spread_inputs.band_duration
+    band_refresh_rate: cy.float                  = 1.0 / band_duration
+    current_band     : pyidx                     = int(floor(cy.cast(cy.double, present_time) / band_duration))
+    k                : pyidx
     for k in range(p_CellInputs):
-        refresh_rate: cy.float = fb_opts.cube_refresh_rates[k]
-        # Check whether ISpaceTimeCube k needs to be refreshed
-        if refresh_rate * (present_time - tca.time_refreshed[k]) > 1.0:
-            # Retrieve the stc_list only the first time a ISpaceTimeCube needs to be refreshed
-            stc_list = list_float_input_cubes(spread_inputs) if (stc_list is None) else stc_list
-            # Extract ISpaceTimeCube k
-            space_time_cube: ISpaceTimeCube = stc_list[k]
-            # Calculate and store the new time_refreshed and t_refreshed values
-            #
-            # NOTE: The refresh time is always an integer multiple of
-            #       the refresh interval. We might want to change this.
-            refresh_interval  : cy.float = 1.0 / refresh_rate
-            time_refreshed_new: cy.float = (present_time // refresh_interval) * refresh_interval
-            t_refreshed_new   : pyidx    = int(floor(time_refreshed_new / spread_inputs.band_duration))
-            tca.time_refreshed[k]        = time_refreshed_new
-            tca.t_refreshed[k]           = t_refreshed_new
-            # Update the cube_cache array with the latest ISpaceTimeCube values for all tracked cells
-            cube_cache: cy.float[:,::1] = tca.cube_cache
-            i         : pyidx
-            y         : pyidx
-            x         : pyidx
-            for i in range(tca.num_tracked_cells):
-                (y, x)           = tca.ellipse_cache[i].cell_index
-                cube_cache[i, k] = space_time_cube.get(t_refreshed_new, y, x)
-            # Reset the recompute_level
-            recompute_level = max(recompute_level, recompute_level_for_input(k))
+        refresh_rate      : cy.float = fb_opts.cube_refresh_rates[k]
+        time_refreshed_new: cy.float
+        t_refreshed_new   : pyidx
+        if refresh_rate == band_refresh_rate:
+            # Use the band index directly. Inverting a rounded refresh rate can shift a boundary.
+            if current_band == tca.t_refreshed[k]:
+                continue
+            t_refreshed_new    = current_band
+            time_refreshed_new = current_band * band_duration
+        elif refresh_rate * (present_time - tca.time_refreshed[k]) > 1.0:
+            # Custom refresh times are integer multiples of the refresh interval.
+            refresh_interval: cy.float = 1.0 / refresh_rate
+            time_refreshed_new = (present_time // refresh_interval) * refresh_interval
+            t_refreshed_new    = int(floor(time_refreshed_new / band_duration))
+        else:
+            continue
+
+        # Retrieve the cube list once, if any input needs to be refreshed.
+        stc_list = list_float_input_cubes(spread_inputs) if stc_list is None else stc_list
+        space_time_cube: ISpaceTimeCube = stc_list[k]
+        tca.time_refreshed[k] = time_refreshed_new
+        tca.t_refreshed[k]    = t_refreshed_new
+        cube_cache: cy.float[:,::1] = tca.cube_cache
+        i         : pyidx
+        y         : pyidx
+        x         : pyidx
+        for i in range(tca.num_tracked_cells):
+            (y, x)           = tca.ellipse_cache[i].cell_index
+            cube_cache[i, k] = space_time_cube.get(t_refreshed_new, y, x)
+        recompute_level = max(recompute_level, recompute_level_for_input(k))
     return recompute_level
 
 

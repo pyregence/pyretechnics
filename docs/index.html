@@ -484,7 +484,12 @@ org_html_manager.setup();  // activate after the parameters are set
 <li><a href="#custom-types-(pyretechnics.py_types)">12.1. Custom Types (pyretechnics.py_types)</a></li>
 <li><a href="#units-conversion-functions-(pyretechnics.conversion)">12.2. Units Conversion Functions (pyretechnics.conversion)</a></li>
 <li><a href="#vector-utility-functions-(pyretechnics.vector_utils)">12.3. Vector Utility Functions (pyretechnics.vector_utils)</a></li>
-<li><a href="#spreadstate-ignition-tests">12.4. SpreadState Ignition Tests (pyretechnics_test.test_eulerian_level_set)</a></li>
+<li><a href="#eulerian-level-set-tests">12.4. Eulerian Level Set Tests (pyretechnics_test.test_eulerian_level_set)</a>
+<ul>
+<li><a href="#spreadstate-ignition-tests">12.4.1. SpreadState Ignition Tests</a></li>
+<li><a href="#weather-refresh-at-band-boundaries">12.4.2. Weather Refresh at Band Boundaries</a></li>
+</ul>
+</li>
 <li><a href="#spacetimecube-and-lazyspacetimecube-tests-(pyretechnics_test.test_space_time_cube)">12.5. SpaceTimeCube and LazySpaceTimeCube Tests (pyretechnics_test.test_space_time_cube)</a></li>
 <li><a href="#loading-landfire-inputs-(pyretechnics.load_landfire)">12.6. Loading LANDFIRE Inputs (pyretechnics.load_landfire)</a>
 <ul>
@@ -13045,36 +13050,43 @@ and elliptical dimensions (less costly) are recomputed as needed.
     Refreshes the data input columns and refresh timestamps if needed.
     Mutates `tca` and returns an integer indicating which downstream computations need to be recomputed.
     """</span>
-    stc_list       : <span class="org-builtin">list</span>[ISpaceTimeCube]<span class="org-operator">|</span><span class="org-constant">None</span> <span class="org-operator">=</span> <span class="org-constant">None</span>
-    <span class="org-variable-name">recompute_level</span>: <span class="org-type">cy</span>.<span class="org-type">uint</span>                   <span class="org-operator">=</span> 0
-    k              : pyidx
+    stc_list         : <span class="org-builtin">list</span>[ISpaceTimeCube]<span class="org-operator">|</span><span class="org-constant">None</span> <span class="org-operator">=</span> <span class="org-constant">None</span>
+    <span class="org-variable-name">recompute_level</span>  : <span class="org-type">cy</span>.<span class="org-type">uint</span>                   <span class="org-operator">=</span> 0
+    <span class="org-variable-name">band_duration</span>    : <span class="org-type">cy</span>.<span class="org-builtin">float</span>                  <span class="org-operator">=</span> spread_inputs.band_duration
+    <span class="org-variable-name">band_refresh_rate</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span>                  <span class="org-operator">=</span> 1.0 <span class="org-operator">/</span> band_duration
+    <span class="org-variable-name">current_band</span>     : <span class="org-type">pyidx</span>                     <span class="org-operator">=</span> <span class="org-builtin">int</span>(floor(cy.cast(cy.double, present_time) <span class="org-operator">/</span> band_duration))
+    k                : pyidx
     <span class="org-keyword">for</span> k <span class="org-keyword">in</span> <span class="org-builtin">range</span>(p_CellInputs):
-        <span class="org-variable-name">refresh_rate</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> fb_opts.cube_refresh_rates[k]
-        <span class="org-comment-delimiter"># </span><span class="org-comment">Check whether ISpaceTimeCube k needs to be refreshed
-</span>        <span class="org-keyword">if</span> refresh_rate <span class="org-operator">*</span> (present_time <span class="org-operator">-</span> tca.time_refreshed[k]) <span class="org-operator">&gt;</span> 1.0:
-            <span class="org-comment-delimiter"># </span><span class="org-comment">Retrieve the stc_list only the first time a ISpaceTimeCube needs to be refreshed
-</span>            <span class="org-variable-name">stc_list</span> <span class="org-operator">=</span> list_float_input_cubes(spread_inputs) <span class="org-keyword">if</span> (stc_list <span class="org-keyword">is</span> <span class="org-constant">None</span>) <span class="org-keyword">else</span> stc_list
-            <span class="org-comment-delimiter"># </span><span class="org-comment">Extract ISpaceTimeCube k
-</span>            <span class="org-variable-name">space_time_cube</span>: <span class="org-type">ISpaceTimeCube</span> <span class="org-operator">=</span> stc_list[k]
-            <span class="org-comment-delimiter"># </span><span class="org-comment">Calculate and store the new time_refreshed and t_refreshed values
-</span>            <span class="org-comment-delimiter">#</span><span class="org-comment">
-</span>            <span class="org-comment-delimiter"># </span><span class="org-comment">NOTE: The refresh time is always an integer multiple of
-</span>            <span class="org-comment-delimiter">#       </span><span class="org-comment">the refresh interval. We might want to change this.
-</span>            <span class="org-variable-name">refresh_interval</span>  : <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> 1.0 <span class="org-operator">/</span> refresh_rate
-            <span class="org-variable-name">time_refreshed_new</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> (present_time <span class="org-operator">//</span> refresh_interval) <span class="org-operator">*</span> refresh_interval
-            <span class="org-variable-name">t_refreshed_new</span>   : <span class="org-type">pyidx</span>    <span class="org-operator">=</span> <span class="org-builtin">int</span>(floor(time_refreshed_new <span class="org-operator">/</span> spread_inputs.band_duration))
-            tca.<span class="org-variable-name">time_refreshed</span>[k]        <span class="org-operator">=</span> time_refreshed_new
-            tca.<span class="org-variable-name">t_refreshed</span>[k]           <span class="org-operator">=</span> t_refreshed_new
-            <span class="org-comment-delimiter"># </span><span class="org-comment">Update the cube_cache array with the latest ISpaceTimeCube values for all tracked cells
-</span>            <span class="org-variable-name">cube_cache</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span>[:,::1] <span class="org-operator">=</span> tca.cube_cache
-            i         : pyidx
-            y         : pyidx
-            x         : pyidx
-            <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(tca.num_tracked_cells):
-                (<span class="org-variable-name">y</span>, <span class="org-variable-name">x</span>)           <span class="org-operator">=</span> tca.ellipse_cache[i].cell_index
-                <span class="org-variable-name">cube_cache</span>[<span class="org-variable-name">i</span>, <span class="org-variable-name">k</span>] <span class="org-operator">=</span> space_time_cube.get(t_refreshed_new, y, x)
-            <span class="org-comment-delimiter"># </span><span class="org-comment">Reset the recompute_level
-</span>            <span class="org-variable-name">recompute_level</span> <span class="org-operator">=</span> <span class="org-builtin">max</span>(recompute_level, recompute_level_for_input(k))
+        <span class="org-variable-name">refresh_rate</span>      : <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> fb_opts.cube_refresh_rates[k]
+        time_refreshed_new: cy.<span class="org-builtin">float</span>
+        t_refreshed_new   : pyidx
+        <span class="org-keyword">if</span> refresh_rate <span class="org-operator">==</span> band_refresh_rate:
+            <span class="org-comment-delimiter"># </span><span class="org-comment">Use the band index directly. Inverting a rounded refresh rate can shift a boundary.
+</span>            <span class="org-keyword">if</span> current_band <span class="org-operator">==</span> tca.t_refreshed[k]:
+                <span class="org-keyword">continue</span>
+            <span class="org-variable-name">t_refreshed_new</span>    <span class="org-operator">=</span> current_band
+            <span class="org-variable-name">time_refreshed_new</span> <span class="org-operator">=</span> current_band <span class="org-operator">*</span> band_duration
+        <span class="org-keyword">elif</span> refresh_rate <span class="org-operator">*</span> (present_time <span class="org-operator">-</span> tca.time_refreshed[k]) <span class="org-operator">&gt;</span> 1.0:
+            <span class="org-comment-delimiter"># </span><span class="org-comment">Custom refresh times are integer multiples of the refresh interval.
+</span>            <span class="org-variable-name">refresh_interval</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span> <span class="org-operator">=</span> 1.0 <span class="org-operator">/</span> refresh_rate
+            <span class="org-variable-name">time_refreshed_new</span> <span class="org-operator">=</span> (present_time <span class="org-operator">//</span> refresh_interval) <span class="org-operator">*</span> refresh_interval
+            <span class="org-variable-name">t_refreshed_new</span>    <span class="org-operator">=</span> <span class="org-builtin">int</span>(floor(time_refreshed_new <span class="org-operator">/</span> band_duration))
+        <span class="org-keyword">else</span>:
+            <span class="org-keyword">continue</span>
+
+        <span class="org-comment-delimiter"># </span><span class="org-comment">Retrieve the cube list once, if any input needs to be refreshed.
+</span>        <span class="org-variable-name">stc_list</span> <span class="org-operator">=</span> list_float_input_cubes(spread_inputs) <span class="org-keyword">if</span> stc_list <span class="org-keyword">is</span> <span class="org-constant">None</span> <span class="org-keyword">else</span> stc_list
+        <span class="org-variable-name">space_time_cube</span>: <span class="org-type">ISpaceTimeCube</span> <span class="org-operator">=</span> stc_list[k]
+        tca.<span class="org-variable-name">time_refreshed</span>[k] <span class="org-operator">=</span> time_refreshed_new
+        tca.<span class="org-variable-name">t_refreshed</span>[k]    <span class="org-operator">=</span> t_refreshed_new
+        <span class="org-variable-name">cube_cache</span>: <span class="org-type">cy</span>.<span class="org-builtin">float</span>[:,::1] <span class="org-operator">=</span> tca.cube_cache
+        i         : pyidx
+        y         : pyidx
+        x         : pyidx
+        <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(tca.num_tracked_cells):
+            (<span class="org-variable-name">y</span>, <span class="org-variable-name">x</span>)           <span class="org-operator">=</span> tca.ellipse_cache[i].cell_index
+            <span class="org-variable-name">cube_cache</span>[<span class="org-variable-name">i</span>, <span class="org-variable-name">k</span>] <span class="org-operator">=</span> space_time_cube.get(t_refreshed_new, y, x)
+        <span class="org-variable-name">recompute_level</span> <span class="org-operator">=</span> <span class="org-builtin">max</span>(recompute_level, recompute_level_for_input(k))
     <span class="org-keyword">return</span> recompute_level
 
 
@@ -19098,9 +19110,13 @@ spread_state.ignite_cell((20,20))
 </div>
 </div>
 </div>
-<div id="outline-container-spreadstate-ignition-tests" class="outline-3">
-<h3 id="spreadstate-ignition-tests"><span class="section-number-3">12.4.</span> SpreadState Ignition Tests (pyretechnics_test.test_eulerian_level_set)</h3>
-<div class="outline-text-3" id="text-spreadstate-ignition-tests">
+<div id="outline-container-eulerian-level-set-tests" class="outline-3">
+<h3 id="eulerian-level-set-tests"><span class="section-number-3">12.4.</span> Eulerian Level Set Tests (pyretechnics_test.test_eulerian_level_set)</h3>
+<div class="outline-text-3" id="text-eulerian-level-set-tests">
+</div>
+<div id="outline-container-spreadstate-ignition-tests" class="outline-4">
+<h4 id="spreadstate-ignition-tests"><span class="section-number-4">12.4.1.</span> SpreadState Ignition Tests</h4>
+<div class="outline-text-4" id="text-spreadstate-ignition-tests">
 <div class="org-src-container">
 <pre class="src src-python" id="test-spread-state-ignition"><code><span class="org-keyword">import</span> numpy <span class="org-keyword">as</span> np
 <span class="org-keyword">import</span> pytest
@@ -19147,6 +19163,52 @@ spread_state.ignite_cell((20,20))
     np.testing.assert_array_equal(matrices[<span class="org-string">"time_of_arrival"</span>],
                                   np.where(expected <span class="org-operator">&lt;</span> 0.0, 0.0, np.nan))
 </code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-weather-refresh-at-band-boundaries" class="outline-4">
+<h4 id="weather-refresh-at-band-boundaries"><span class="section-number-4">12.4.2.</span> Weather Refresh at Band Boundaries</h4>
+<div class="outline-text-4" id="text-weather-refresh-at-band-boundaries">
+<div class="org-src-container">
+<pre class="src src-python" id="test-weather-refresh-at-band-boundaries"><code><span class="org-keyword">from</span> pyretechnics.eulerian_level_set <span class="org-keyword">import</span> spread_fire_with_phi_field
+<span class="org-keyword">from</span> pyretechnics.space_time_cube <span class="org-keyword">import</span> SpaceTimeCube
+
+
+<span class="org-type">@pytest.mark.parametrize</span>(<span class="org-string">"refresh_rates"</span>, [{}, {<span class="org-string">"fuel_moisture_dead_1hr"</span>: 1.0 <span class="org-operator">/</span> 60.0}])
+<span class="org-keyword">def</span> <span class="org-function-name">test_fire_stalls_during_wet_band_and_resumes_afterward</span>(refresh_rates):
+    <span class="org-variable-name">shape</span> <span class="org-operator">=</span> (4, 100, 100)
+    <span class="org-variable-name">constant_inputs</span> <span class="org-operator">=</span> {
+        <span class="org-string">"fuel_model"</span>: 102,
+        <span class="org-string">"slope"</span>: 0.0,
+        <span class="org-string">"aspect"</span>: 0.0,
+        <span class="org-string">"wind_speed_10m"</span>: 10.0,
+        <span class="org-string">"upwind_direction"</span>: 270.0,
+        <span class="org-string">"fuel_moisture_dead_10hr"</span>: 0.07,
+        <span class="org-string">"fuel_moisture_dead_100hr"</span>: 0.08,
+        <span class="org-string">"fuel_moisture_live_herbaceous"</span>: 0.60,
+        <span class="org-string">"fuel_moisture_live_woody"</span>: 0.90,
+        <span class="org-string">"foliar_moisture"</span>: 1.0,
+        <span class="org-string">"canopy_cover"</span>: 0.0,
+        <span class="org-string">"canopy_height"</span>: 0.0,
+        <span class="org-string">"canopy_base_height"</span>: 0.0,
+        <span class="org-string">"canopy_bulk_density"</span>: 0.0,
+    }
+    <span class="org-variable-name">cubes</span> <span class="org-operator">=</span> {name: SpaceTimeCube(shape, value) <span class="org-keyword">for</span> name, value <span class="org-keyword">in</span> constant_inputs.items()}
+    <span class="org-variable-name">moisture</span> <span class="org-operator">=</span> np.array([0.06, 0.40, 0.06, 0.06], dtype<span class="org-operator">=</span>np.float32)
+    <span class="org-variable-name">cubes</span>[<span class="org-string">"fuel_moisture_dead_1hr"</span>] <span class="org-operator">=</span> SpaceTimeCube(shape, moisture)
+    <span class="org-variable-name">state</span> <span class="org-operator">=</span> SpreadState(shape).ignite_cell((50, 50))
+
+    <span class="org-variable-name">result</span> <span class="org-operator">=</span> spread_fire_with_phi_field(cubes, state, (60.0, 30.0, 30.0), 0.0, 180.0,
+                                        cube_refresh_rates<span class="org-operator">=</span>refresh_rates)
+
+    <span class="org-keyword">assert</span> result[<span class="org-string">"stop_time"</span>] <span class="org-operator">==</span> 180.0
+    <span class="org-variable-name">matrices</span> <span class="org-operator">=</span> result[<span class="org-string">"spread_state"</span>].get_full_matrices([<span class="org-string">"fire_type"</span>, <span class="org-string">"time_of_arrival"</span>])
+    <span class="org-variable-name">arrivals</span> <span class="org-operator">=</span> matrices[<span class="org-string">"time_of_arrival"</span>][matrices[<span class="org-string">"fire_type"</span>] <span class="org-operator">&gt;</span> 0]
+    <span class="org-keyword">assert</span> np.<span class="org-builtin">any</span>(arrivals <span class="org-operator">&lt;</span> 60.0)
+    <span class="org-keyword">assert</span> <span class="org-keyword">not</span> np.<span class="org-builtin">any</span>((arrivals <span class="org-operator">&gt;=</span> 60.0) <span class="org-operator">&amp;</span> (arrivals <span class="org-operator">&lt;</span> 120.0))
+    <span class="org-keyword">assert</span> np.<span class="org-builtin">any</span>(arrivals <span class="org-operator">&gt;=</span> 120.0)
+</code></pre>
+</div>
 </div>
 </div>
 </div>
