@@ -1,15 +1,16 @@
-name: Build Wheels
+name: Publish PyPI Release
 
 on:
-  workflow_dispatch: # on demand
-  pull_request:
-    branches: [main] # on all pull requests to main
   push:
-    tags: ["*"] # on tagged commits
+    tags: ["**"]
+
+permissions:
+  contents: read
 
 jobs:
   build_wheels:
     name: Build wheels on ${{ matrix.os }}
+    if: github.event.created && !github.event.deleted
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -23,7 +24,6 @@ jobs:
       - name: Build wheels
         uses: pypa/cibuildwheel@v4.3.5 # build the cython wheel
         env:
-          # numpy ~= 1.26 only supports CPython 3.11 and 3.12
           CIBW_BUILD: "cp311-* cp312-*"
           CIBW_SKIP: "*-musllinux_* *-win32 *-manylinux_i686"
           # import a compiled module from the installed wheel
@@ -33,19 +33,48 @@ jobs:
         with:
           name: cibw-wheels-${{ matrix.os }}
           path: ./wheelhouse/*.whl
+          if-no-files-found: error
 
   build_sdist:
     name: Source distribution
+    if: github.event.created && !github.event.deleted
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
 
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
       - name: Build sdist
-        run: pipx run build --sdist
+        run: |
+          python -m pip install build
+          python -m build --sdist
 
       - uses: actions/upload-artifact@v4
         with:
           name: cibw-sdist
           path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: [build_wheels, build_sdist]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/pyretechnics/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cibw-*
+          path: dist/
+          merge-multiple: true
+
+      - name: Publish distributions
+        uses: pypa/gh-action-pypi-publish@release/v1
