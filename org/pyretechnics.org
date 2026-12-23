@@ -1765,7 +1765,6 @@ Value from Spatial Data: Elevation
 Value from Spatio-Temporal Data: Wind Speed
 32.0
 #+end_example
-
 **** Retrieve a Time Series at a Spatial Coordinate
      :PROPERTIES:
      :CUSTOM_ID: stc-retrieve-a-time-series-at-a-spatial-coordinate
@@ -1806,7 +1805,6 @@ Time Series from Spatial Data: Elevation
 Time Series from Spatio-Temporal Data: Wind Speed
 [32. 32. 32. 32. 32. 32. 37. 37. 37. 37. 37. 37.]
 #+end_example
-
 **** Retrieve a Spatial Plane at a Temporal Coordinate
      :PROPERTIES:
      :CUSTOM_ID: stc-retrieve-a-spatial-plane-at-a-temporal-coordinate
@@ -1883,7 +1881,6 @@ Spatial Plane from Spatio-Temporal Data: Wind Speed
  [26. 26. 26. 26. 26. 32. 32. 32. 32. 32.]
  [26. 26. 26. 26. 26. 32. 32. 32. 32. 32.]]
 #+end_example
-
 **** Retrieve a Subcube within a Space-Time Region
      :PROPERTIES:
      :CUSTOM_ID: stc-retrieve-a-subcube-within-a-space-time-region
@@ -2004,7 +2001,6 @@ Subcube from Spatio-Temporal Data: Wind Speed
   [34. 34. 34. 34. 34. 37. 37. 37. 37. 37.]
   [34. 34. 34. 34. 34. 37. 37. 37. 37. 37.]]]
 #+end_example
-
 **** Plot a Subcube within a Space-Time Region
      :PROPERTIES:
      :CUSTOM_ID: stc-plot-a-subcube-within-a-space-time-region
@@ -2252,7 +2248,6 @@ Value from Spatio-Temporal Data: Wind Speed
 WARNING: Input data is not a Numpy float32 array. Data will be copied into SpaceTimeCube.
 32.0
 #+end_example
-
 **** Retrieve a Time Series at a Spatial Coordinate
      :PROPERTIES:
      :CUSTOM_ID: lazy-stc-retrieve-a-time-series-at-a-spatial-coordinate
@@ -2295,7 +2290,6 @@ Time Series from Spatio-Temporal Data: Wind Speed
 WARNING: Input data is not a Numpy float32 array. Data will be copied into SpaceTimeCube.
 [32. 32. 32. 32. 32. 32. 37. 37. 37. 37. 37. 37.]
 #+end_example
-
 **** Retrieve a Spatial Plane at a Temporal Coordinate
      :PROPERTIES:
      :CUSTOM_ID: lazy-stc-retrieve-a-spatial-plane-at-a-temporal-coordinate
@@ -2378,7 +2372,6 @@ WARNING: Input data is not a Numpy float32 array. Data will be copied into Space
  [26. 26. 26. 26. 26. 32. 32. 32. 32. 32.]
  [26. 26. 26. 26. 26. 32. 32. 32. 32. 32.]]
 #+end_example
-
 **** Retrieve a Subcube within a Space-Time Region
      :PROPERTIES:
      :CUSTOM_ID: lazy-stc-retrieve-a-subcube-within-a-space-time-region
@@ -2502,7 +2495,6 @@ WARNING: Input data is not a Numpy float32 array. Data will be copied into Space
   [34. 34. 34. 34. 34. 37. 37. 37. 37. 37.]
   [34. 34. 34. 34. 34. 37. 37. 37. 37. 37.]]]
 #+end_example
-
 **** Plot a Subcube within a Space-Time Region
      :PROPERTIES:
      :CUSTOM_ID: lazy-stc-plot-a-subcube-within-a-space-time-region
@@ -3423,7 +3415,6 @@ Dynamic Fuel Model: GR1
  'sigma': (2200.0, 109.0, 30.0, 2000.0, 2000.0, 0.0),
  'w_o': (0.004600000102072954, 0.0, 0.0, 0.0, 0.013799999840557575, 0.0)}
 #+end_example
-
 *** How to Apply Fuel Moisture to a Fuel Model
     :PROPERTIES:
     :CUSTOM_ID: how-to-apply-fuel-moisture-to-a-fuel-model
@@ -3547,7 +3538,6 @@ Moisturized Dynamic Fuel Model: GR1
          1.8278757674128343e-10,
          0.0)}
 #+end_example
-
 * Surface Fire Equations (pyretechnics.surface_fire)
   :PROPERTIES:
   :CUSTOM_ID: surface-fire-equations-(pyretechnics.surface_fire)
@@ -5010,7 +5000,6 @@ Surface Fire Behavior Max (Unlimited) for Fuel Model GR1 with Fuel Moisture = (0
                           0.11502841860055923),
  'max_spread_rate': 23.33468246459961}
 #+end_example
-
 *** How to Calculate the Surface Fire Behavior in Any Direction
     :PROPERTIES:
     :CUSTOM_ID: how-to-calculate-the-surface-fire-behavior-in-any-direction
@@ -5114,7 +5103,6 @@ Backing Fire Behavior for Fuel Model GR1 with Fuel Moisture = (0.050000000745058
                       -0.11502843350172043),
  'spread_rate': 0.16055428981781006}
 #+end_example
-
 * Crown Fire Equations (pyretechnics.crown_fire)
   :PROPERTIES:
   :CUSTOM_ID: crown-fire-equations-(pyretechnics.crown_fire)
@@ -6086,7 +6074,6 @@ A crown fire occurs with these input parameters:
  'foliar_moisture': 1.0,
  'surface_fireline_intensity': 5000.0}
 #+end_example
-
 *** How to Calculate the Crown Fire Behavior in the Direction of Maximum Spread
     :PROPERTIES:
     :CUSTOM_ID: how-to-calculate-the-crown-fire-behavior-in-the-direction-of-maximum-spread
@@ -6219,7 +6206,6 @@ Outputs:
  'max_spread_direction': (0.0, 1.0, -2.1855694143368964e-08),
  'max_spread_rate': 29.763521194458008}
 #+end_example
-
 *** How to Calculate the Crown Fire Behavior in Any Direction
     :PROPERTIES:
     :CUSTOM_ID: how-to-calculate-the-crown-fire-behavior-in-any-direction
@@ -6315,7 +6301,6 @@ Backing Fire Behavior
                       -0.3333333730697632),
  'spread_rate': 3.241957664489746}
 #+end_example
-
 *** How to Calculate the Combined Surface and Crown Fire Behavior in Any Direction
     :PROPERTIES:
     :CUSTOM_ID: how-to-calculate-the-combined-surface-and-crown-fire-behavior-in-any-direction
@@ -7584,17 +7569,22 @@ pprint({
 #+begin_example
 Median Areal Heat Output (kJ/m^2) for All Surface Fuel Models
 ================================================================================
-{'dry': 9517.75048828125, 'mod': 7050.16748046875, 'wet': 3533.8206787109375}
+{'dry': np.float64(9517.75048828125),
+ 'mod': np.float64(7050.16748046875),
+ 'wet': np.float64(3533.8206787109375)}
 
 Mean Areal Heat Output (kJ/m^2) for All Surface Fuel Models
 ================================================================================
-{'dry': 14270.339441759834, 'mod': 10954.33150508486, 'wet': 5705.411192269161}
+{'dry': np.float64(14270.339441759834),
+ 'mod': np.float64(10954.33150508486),
+ 'wet': np.float64(5705.411192269161)}
 
 Max Areal Heat Output (kJ/m^2) for All Surface Fuel Models
 ================================================================================
-{'dry': 54285.28515625, 'mod': 45108.625, 'wet': 32325.0390625}
+{'dry': np.float64(54285.28515625),
+ 'mod': np.float64(45108.625),
+ 'wet': np.float64(32325.0390625)}
 #+end_example
-
 #+NAME: areal-heat-output-all-fm-dry
 #+caption: Areal Heat Output for All Surface Fuel Models - Dry Conditions
 file:pics/fm_areal_heat_output_dry.png
@@ -7754,7 +7744,6 @@ pprint({
                                  75: 2.3768363731988043,
                                  100: 51.17785786319891}}
 #+end_example
-
 We can see that depending on the surface fuel model and weather
 conditions at the cells receiving firebrands, we can get anywhere from
 0-51 spot fires ignited by one burning cell per timestep using the
@@ -8819,7 +8808,6 @@ Fire Behavior from Combined Surface and Crown Fire (without Wind Limit) at Coord
                       0.6222072243690491),
  'spread_rate': 3.5729048252105713}
 #+end_example
-
 *** How to Burn a Region of Cells as a Head Fire
     :PROPERTIES:
     :CUSTOM_ID: how-to-burn-a-region-of-cells-as-a-head-fire
@@ -8995,7 +8983,6 @@ Layer: flame_length
  [0.47106192 0.47106192 0.47106192 0.47106192 0.47106192]
  [0.47106192 0.47106192 0.47106192 0.47106192 0.47106192]]
 #+end_example
-
 *** How to Burn a Single Cell in Any Direction
     :PROPERTIES:
     :CUSTOM_ID: how-to-burn-a-single-cell-in-any-direction
@@ -9112,7 +9099,6 @@ Fire Behavior from Combined Surface and Crown Fire (without Wind Limit) at Coord
                       0.4923659861087799),
  'spread_rate': 2.710867166519165}
 #+end_example
-
 *** How to Burn a Region of Cells in Any Direction
     :PROPERTIES:
     :CUSTOM_ID: how-to-burn-a-region-of-cells-in-any-direction
@@ -9296,7 +9282,6 @@ Layer: flame_length
  [0.41487563 0.41487563 0.41487563 0.41487563 0.41487563]
  [0.41487563 0.41487563 0.41487563 0.41487563 0.41487563]]
 #+end_example
-
 * Fire Spread Algorithm (ELMFIRE): Eulerian Level Set Method (pyretechnics.eulerian_level_set)
   :PROPERTIES:
   :CUSTOM_ID: fire-spread-algorithm:-eulerian-level-set-method-(pyretechnics.eulerian_level_set)
@@ -13178,27 +13163,47 @@ Stop Time: 2550.0 (minutes)
 Stop Condition: max duration reached
 
 Phi (phi <= 0: burned, phi > 0: unburned
-{'Min': -0.92554456, 'Max': 1.0, 'Mean': 0.9063243, 'Stdev': 0.3878721}
+{'Min': np.float32(-0.92554456),
+ 'Max': np.float32(1.0),
+ 'Mean': np.float32(0.9063243),
+ 'Stdev': np.float32(0.3878721)}
 
 Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
-{'Min': 1, 'Max': 1, 'Mean': 1.0, 'Stdev': 0.0}
+{'Min': np.uint8(1),
+ 'Max': np.uint8(1),
+ 'Mean': np.float64(1.0),
+ 'Stdev': np.float64(0.0)}
 
 Spread Rate (m/min)
-{'Min': 0.16077128, 'Max': 2.2963135, 'Mean': 1.1945546, 'Stdev': 0.625517}
+{'Min': np.float32(0.16077128),
+ 'Max': np.float32(2.2963135),
+ 'Mean': np.float32(1.1945546),
+ 'Stdev': np.float32(0.625517)}
 
 Spread Direction (degrees clockwise from North)
-{'Min': 1.9940022, 'Max': 359.45844, 'Mean': 195.13614, 'Stdev': 116.97418}
+{'Min': np.float32(1.9940022),
+ 'Max': np.float32(359.45844),
+ 'Mean': np.float32(195.13614),
+ 'Stdev': np.float32(116.97418)}
 
 Fireline Intensity (kW/m)
-{'Min': 2.2772405, 'Max': 32.526073, 'Mean': 16.920237, 'Stdev': 8.86012}
+{'Min': np.float32(2.2772405),
+ 'Max': np.float32(32.526073),
+ 'Mean': np.float32(16.920237),
+ 'Stdev': np.float32(8.86012)}
 
 Flame Length (meters)
-{'Min': 0.113121204, 'Max': 0.3843815, 'Mean': 0.2734997, 'Stdev': 0.07289634}
+{'Min': np.float32(0.113121204),
+ 'Max': np.float32(0.3843815),
+ 'Mean': np.float32(0.2734997),
+ 'Stdev': np.float32(0.07289634)}
 
 Time of Arrival (minutes)
-{'Min': 2081.852, 'Max': 2547.9133, 'Mean': 2385.5022, 'Stdev': 116.77271}
+{'Min': np.float32(2081.852),
+ 'Max': np.float32(2547.9133),
+ 'Mean': np.float32(2385.5022),
+ 'Stdev': np.float32(116.77271)}
 #+end_example
-
 **** Create Images of the Output Matrices
      :PROPERTIES:
      :CUSTOM_ID: create-images-of-the-output-matrices
@@ -13648,25 +13653,46 @@ Stop Time: 2550.0 (minutes)
 Stop Condition: max duration reached
 
 Phi (phi <= 0: burned, phi > 0: unburned
-{'Min': -1.0, 'Max': 1.0, 'Mean': 0.71317345, 'Stdev': 0.63138574}
+{'Min': np.float32(-1.0),
+ 'Max': np.float32(1.0),
+ 'Mean': np.float32(0.71317345),
+ 'Stdev': np.float32(0.63138574)}
 
 Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
-{'Min': 1, 'Max': 1, 'Mean': 1.0, 'Stdev': 0.0}
+{'Min': np.uint8(1),
+ 'Max': np.uint8(1),
+ 'Mean': np.float64(1.0),
+ 'Stdev': np.float64(0.0)}
 
 Spread Rate (m/min)
-{'Min': 0.16055909, 'Max': 2.2964687, 'Mean': 1.4940218, 'Stdev': 0.6881962}
+{'Min': np.float32(0.16055909),
+ 'Max': np.float32(2.2964687),
+ 'Mean': np.float32(1.4940218),
+ 'Stdev': np.float32(0.6881962)}
 
 Spread Direction (degrees clockwise from North)
-{'Min': 0.6275849, 'Max': 359.89905, 'Mean': 164.18701, 'Stdev': 127.15898}
+{'Min': np.float32(0.6275849),
+ 'Max': np.float32(359.89905),
+ 'Mean': np.float32(164.18701),
+ 'Stdev': np.float32(127.15898)}
 
 Fireline Intensity (kW/m)
-{'Min': 2.274235, 'Max': 32.52827, 'Mean': 21.162033, 'Stdev': 9.747937}
+{'Min': np.float32(2.274235),
+ 'Max': np.float32(32.52827),
+ 'Mean': np.float32(21.162033),
+ 'Stdev': np.float32(9.747937)}
 
 Flame Length (meters)
-{'Min': 0.1130525, 'Max': 0.38439345, 'Mean': 0.30407032, 'Stdev': 0.07810408}
+{'Min': np.float32(0.1130525),
+ 'Max': np.float32(0.38439345),
+ 'Mean': np.float32(0.30407032),
+ 'Stdev': np.float32(0.07810408)}
 
 Time of Arrival (minutes)
-{'Min': 2081.852, 'Max': 2549.9265, 'Mean': 2407.1692, 'Stdev': 102.33414}
+{'Min': np.float32(2081.852),
+ 'Max': np.float32(2549.9265),
+ 'Mean': np.float32(2407.1692),
+ 'Stdev': np.float32(102.33414)}
 
 Future Spot Ignitions:
 {2550.45703125: {(95, 47)},
@@ -13732,7 +13758,6 @@ Future Spot Ignitions:
  2602.1689453125: {(70, 34)},
  2607.730224609375: {(76, 38)}}
 #+end_example
-
 **** Create Images of the Output Matrices with Spotting Enabled
      :PROPERTIES:
      :CUSTOM_ID: create-images-of-the-output-matrices-with-spotting-enabled
@@ -14298,34 +14323,75 @@ Stop Condition (Main): max duration reached
 Stop Condition (Fork): max duration reached
 
 Phi (phi <= 0: burned, phi > 0: unburned
-Main: {'Min': -0.92529535, 'Max': 1.0, 'Mean': 0.7955318, 'Stdev': 0.56091595}
-Fork: {'Min': -0.92529535, 'Max': 1.0, 'Mean': 0.7995638, 'Stdev': 0.5577172}
+Main: {'Min': np.float32(-0.92529535),
+ 'Max': np.float32(1.0),
+ 'Mean': np.float32(0.7955318),
+ 'Stdev': np.float32(0.560916)}
+Fork: {'Min': np.float32(-0.92529535),
+ 'Max': np.float32(1.0),
+ 'Mean': np.float32(0.7995639),
+ 'Stdev': np.float32(0.5577172)}
 
 Fire Type (0=unburned, 1=surface, 2=passive_crown, 3=active_crown)
-Main: {'Min': 1, 'Max': 1, 'Mean': 1.0, 'Stdev': 0.0}
-Fork: {'Min': 1, 'Max': 1, 'Mean': 1.0, 'Stdev': 0.0}
+Main: {'Min': np.uint8(1),
+ 'Max': np.uint8(1),
+ 'Mean': np.float64(1.0),
+ 'Stdev': np.float64(0.0)}
+Fork: {'Min': np.uint8(1),
+ 'Max': np.uint8(1),
+ 'Mean': np.float64(1.0),
+ 'Stdev': np.float64(0.0)}
 
 Spread Rate (m/min)
-Main: {'Min': 0.16077128, 'Max': 2.2964315, 'Mean': 1.191673, 'Stdev': 0.6304963}
-Fork: {'Min': 0.16077128, 'Max': 2.2964315, 'Mean': 1.1753283, 'Stdev': 0.6232901}
+Main: {'Min': np.float32(0.16077128),
+ 'Max': np.float32(2.2964315),
+ 'Mean': np.float32(1.191673),
+ 'Stdev': np.float32(0.6304963)}
+Fork: {'Min': np.float32(0.16077128),
+ 'Max': np.float32(2.2964315),
+ 'Mean': np.float32(1.1753283),
+ 'Stdev': np.float32(0.6232901)}
 
 Spread Direction (degrees clockwise from North)
-Main: {'Min': 1.0845373, 'Max': 359.45844, 'Mean': 193.19345, 'Stdev': 116.74348}
-Fork: {'Min': 1.1319, 'Max': 359.45844, 'Mean': 195.22275, 'Stdev': 116.035866}
+Main: {'Min': np.float32(1.0845373),
+ 'Max': np.float32(359.45844),
+ 'Mean': np.float32(193.19345),
+ 'Stdev': np.float32(116.74348)}
+Fork: {'Min': np.float32(1.1319),
+ 'Max': np.float32(359.45844),
+ 'Mean': np.float32(195.22275),
+ 'Stdev': np.float32(116.035866)}
 
 Fireline Intensity (kW/m)
-Main: {'Min': 2.2772405, 'Max': 32.527744, 'Mean': 16.879421, 'Stdev': 8.930649}
-Fork: {'Min': 2.2772405, 'Max': 32.527744, 'Mean': 16.64791, 'Stdev': 8.828576}
+Main: {'Min': np.float32(2.2772405),
+ 'Max': np.float32(32.527744),
+ 'Mean': np.float32(16.879421),
+ 'Stdev': np.float32(8.930649)}
+Fork: {'Min': np.float32(2.2772405),
+ 'Max': np.float32(32.527744),
+ 'Mean': np.float32(16.64791),
+ 'Stdev': np.float32(8.828576)}
 
 Flame Length (meters)
-Main: {'Min': 0.113121204, 'Max': 0.3843906, 'Mean': 0.27317166, 'Stdev': 0.07285855}
-Fork: {'Min': 0.113121204, 'Max': 0.3843906, 'Mean': 0.27146405, 'Stdev': 0.072314404}
+Main: {'Min': np.float32(0.113121204),
+ 'Max': np.float32(0.3843906),
+ 'Mean': np.float32(0.27317166),
+ 'Stdev': np.float32(0.07285855)}
+Fork: {'Min': np.float32(0.113121204),
+ 'Max': np.float32(0.3843906),
+ 'Mean': np.float32(0.27146405),
+ 'Stdev': np.float32(0.072314404)}
 
 Time of Arrival (minutes)
-Main: {'Min': 2081.852, 'Max': 2789.606, 'Mean': 2543.9004, 'Stdev': 173.16722}
-Fork: {'Min': 2081.852, 'Max': 2789.6057, 'Mean': 2539.8635, 'Stdev': 171.96436}
+Main: {'Min': np.float32(2081.852),
+ 'Max': np.float32(2789.606),
+ 'Mean': np.float32(2543.9004),
+ 'Stdev': np.float32(173.16722)}
+Fork: {'Min': np.float32(2081.852),
+ 'Max': np.float32(2789.6057),
+ 'Mean': np.float32(2539.8635),
+ 'Stdev': np.float32(171.96436)}
 #+end_example
-
 **** Create Images of the Two Scenarios' Outputs
      :PROPERTIES:
      :CUSTOM_ID: create-images-of-the-two-scenarios'-outputs
