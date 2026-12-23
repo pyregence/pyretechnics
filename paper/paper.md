@@ -20,7 +20,7 @@ authors:
 affiliations:
  - name: Spatial Informatics Group, LLC
    index: 1
-date: 23 November 2026
+date: 23 December 2026
 bibliography: paper.bib
 ---
 
