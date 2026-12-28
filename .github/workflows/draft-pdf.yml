@@ -3,11 +3,15 @@ on:
   push:
     paths:
       - paper/**
+      - '!paper/paper.pdf'
       - .github/workflows/draft-pdf.yml
 jobs:
   paper:
     runs-on: ubuntu-latest
     name: Paper Draft
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -22,8 +26,13 @@ jobs:
           name: paper
           path: paper/paper.pdf
           archive: false
-      - name: Commit PDF to repository
-        uses: EndBug/add-and-commit@v9
+      - name: Open pull request for draft PDF
+        if: github.ref == 'refs/heads/main'
+        uses: peter-evans/create-pull-request@v8
         with:
-          message: '(auto) Paper PDF Draft'
-          add: 'paper/paper.pdf'
+          base: main
+          branch: automation/draft-pdf
+          add-paths: paper/paper.pdf
+          commit-message: '(auto) Paper PDF Draft'
+          title: Update draft paper PDF
+          delete-branch: true
