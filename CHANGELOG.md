@@ -1,3 +1,17 @@
+# Version 2026.12.28
+
+## Changes for Developers
+- Added JOSS paper to `paper` folder along with a script and Github Actions workflow to compile the PDF on demand.
+- Added Github Actions workflow to build wheels using `cibuildwheel` for Windows, MacOS, and GNU/Linux.
+- Extended the CI workflow to automatically publish new tagged releases to PyPI.
+- Added bounds checks to `SpreadState.ignite_cell` and `SpreadState.ignite_cells`.
+- Prevent `els.spread_one_timestep` from spreading beyond the current band in a single timestep.
+- Updated `els.refresh_inputs_if_needed` to correctly handle refresh rates that fall on band boundaries.
+
+## Changes for Users
+- You can no longer attempt to ignite a cell outside of the SpaceTimeCube's bounds.
+- If a fire's spread rate drops to zero, the simulation skips ahead to the next temporal band in the `SpaceTimeCube` rather than exiting immediately. This enables fires to become dormant and then resume spreading once temporal conditions change.
+
 # Version 2026.12.23
 
 ## Changes for Developers

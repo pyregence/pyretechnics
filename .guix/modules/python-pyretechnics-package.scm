@@ -145,7 +145,7 @@ described in the Citation Style Language (CSL).")
 (define-public python-pyretechnics
   (package
    (name "python-pyretechnics")
-   (version "2026.12.23")
+   (version "2026.12.28")
    (source (local-file "../.."
                        "pyretechnics-checkout"
                        #:recursive? #t
